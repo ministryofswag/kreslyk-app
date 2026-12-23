@@ -65,10 +65,19 @@ function topUp() {
   notify('Поповнення звідси ще не підключене. Поки що — кнопка «Баланс» у чаті бота.');
 }
 
+const custom = document.getElementById('custom');
+const credit = document.getElementById('credit');
 document.querySelectorAll('[data-amount]').forEach(button => button.addEventListener('click', () => {
   choose('[data-amount]', button);
-  document.getElementById('credit').textContent = `${button.dataset.amount} грн`;
+  custom.value = '';
+  credit.textContent = `${button.dataset.amount} грн`;
 }));
+custom.addEventListener('input', () => {
+  custom.value = custom.value.replace(/\D/g, '').slice(0, 5);
+  choose('[data-amount]', null);
+  const sum = Number(custom.value);
+  credit.textContent = sum >= 50 && sum <= 20000 ? `${sum} грн` : '—';
+});
 document.querySelectorAll('[data-theme]').forEach(button =>
   button.addEventListener('click', () => choose('[data-theme]', button)));
 

@@ -151,7 +151,8 @@
         <button data-amount="500" aria-pressed="false">500 грн</button>
         <button data-amount="750" aria-pressed="false">750 грн</button>
       </div>
-      <input id="promo" type="text" placeholder="Промокод" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="done" aria-label="Промокод">
+      <input id="custom" type="text" inputmode="numeric" placeholder="Своя сума, від 50 грн" autocomplete="off" enterkeyhint="done" aria-label="Своя сума">
+      <input id="promo"type="text" placeholder="Промокод" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="done" aria-label="Промокод">
       <p class="result" aria-live="polite">На баланс прийде <b id="credit">250 грн</b></p>
 
       <h2>Твої друзі</h2>
@@ -216,6 +217,6 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
