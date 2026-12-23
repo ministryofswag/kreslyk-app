@@ -82,10 +82,34 @@ h2 { font-size: 17px; line-height: 1.3; margin: 28px 0 12px; }
 
 .facts .star { width: 14px; height: 14px; vertical-align: -2px; color: var(--orange); }
 
-/* теми */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-.chips li { background: var(--gray); border-radius: var(--r-chip); padding: 10px 14px; font-weight: 700; font-size: 14px; }
-.chips .soon { background: var(--white); box-shadow: inset 0 0 0 2px var(--gray); color: var(--muted); }
+/* приклади креслень */
+.samples {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 20px 0 20px 20px;
+  border-radius: var(--r-card);
+  background: var(--orange);
+  color: var(--graphite);
+  overflow: hidden;
+}
+.samples h2 { margin: 0; font-size: 18px; }
+.samples p { margin-top: 10px; font-weight: 700; font-size: 13px; }
+.stack { position: relative; aspect-ratio: 1 / 0.92; }
+.stack img {
+  position: absolute;
+  width: 88%;
+  height: auto;
+  left: 4%;
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 3px 10px rgb(32 33 36 / 0.22);
+}
+.stack img:nth-child(1) { top: 2%; transform: rotate(-9deg); }
+.stack img:nth-child(2) { top: 17%; left: 9%; transform: rotate(6deg); }
+.stack img:nth-child(3) { top: 30%; left: 3%; transform: rotate(-3deg); }
 
 /* друг */
 .referral {
