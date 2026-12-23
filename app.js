@@ -8,7 +8,13 @@ const tabs = [...document.querySelectorAll('[data-tab]')];
 const MAIN = {
   home: { text: 'Замовити креслення', go: 'new' },
   balance: { text: 'Поповнити баланс', run: topUp },
+  new: { text: 'Далі до оплати', run: submitOrder },
+  friends: { text: 'Копіювати посилання', run: copyLink },
 };
+
+function notify(text) {
+  tg?.isVersionAtLeast('6.2') ? tg.showAlert(text) : alert(text);
+}
 
 // бот відкриває застосунок з #розділом; Telegram дописує до hash свої параметри
 function screenFromHash() {
@@ -46,26 +52,59 @@ document.addEventListener('click', e => {
   if (go || tab) show(go || tab);
 });
 
-// поповнення: поки що лише вигляд (+20% за промокодом показується на прикладі)
-const promo = document.getElementById('promo');
-let amount = 250;
-
-function showCredit() {
-  const bonus = promo.value.trim() ? 0.2 : 0;
-  document.getElementById('credit').textContent = `${Math.round(amount * (1 + bonus))} грн`;
+// кнопки-перемикачі: у групі натиснута одна
+function choose(selector, button) {
+  document.querySelectorAll(selector).forEach(b => b.setAttribute('aria-pressed', String(b === button)));
 }
 
+// поповнення й замовлення: поки що лише вигляд, сервера ще немає
 function topUp() {
-  const text = 'Поповнення ще не підключене.';
-  tg?.isVersionAtLeast('6.2') ? tg.showAlert(text) : alert(text);
+  notify('Поповнення звідси ще не підключене. Поки що — кнопка «Баланс» у чаті бота.');
 }
 
-promo.addEventListener('input', showCredit);
 document.querySelectorAll('[data-amount]').forEach(button => button.addEventListener('click', () => {
-  amount = Number(button.dataset.amount);
-  document.querySelectorAll('[data-amount]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  showCredit();
+  choose('[data-amount]', button);
+  document.getElementById('credit').textContent = `${button.dataset.amount} грн`;
 }));
+document.querySelectorAll('[data-theme]').forEach(button =>
+  button.addEventListener('click', () => choose('[data-theme]', button)));
+
+document.querySelectorAll('.uploads input').forEach(input => input.addEventListener('change', () => {
+  const label = input.closest('label');
+  const note = label.querySelector('small');
+  const files = input.files;
+  label.classList.toggle('filled', files.length > 0);
+  note.textContent = !files.length ? note.dataset.default : files.length === 1 ? files[0].name : `обрано: ${files.length}`;
+}));
+
+function submitOrder() {
+  if (!document.querySelector('[data-theme][aria-pressed="true"]')) return notify('Обери тему.');
+  if (![...document.querySelectorAll('.uploads input')].some(i => i.files.length)) {
+    return notify('Додай методичку або фото завдання.');
+  }
+  notify('Замовлення звідси ще не надсилається. Поки що оформи його в чаті бота.');
+}
+
+document.querySelectorAll('[data-file]').forEach(button =>
+  button.addEventListener('click', () => notify('Це приклад: файли з’являться тут після підключення сервера.')));
+
+// профіль і реферальне посилання: ім'я та id дає Telegram
+const user = tg?.initDataUnsafe?.user;
+const refLink = user ? `https://t.me/kreslykrgz_bot?start=ref_${user.id}` : '';
+if (user) {
+  document.getElementById('name').textContent = user.first_name;
+  document.getElementById('avatar').textContent = user.first_name.slice(0, 1).toUpperCase();
+  document.getElementById('reflink').textContent = refLink;
+}
+
+function copyLink() {
+  if (!refLink) return notify('Відкрий застосунок із бота, щоб отримати посилання.');
+  navigator.clipboard.writeText(refLink).then(
+    () => notify('Посилання скопійовано.'),
+    () => notify('Не вдалося скопіювати. Виділи посилання й скопіюй вручну.'));
+}
+
+document.getElementById('copy').addEventListener('click', copyLink);
 
 const first = screenFromHash();
 
