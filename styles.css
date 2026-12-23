@@ -1,0 +1,130 @@
+:root {
+  --orange: #FF6B35;
+  --yellow: #FFD447;
+  --white: #FFFFFF;
+  --graphite: #202124;
+  --gray: #F4F4F2;
+  --muted: #5F6166;
+
+  --r-card: 26px;
+  --r-button: 16px;
+  --r-chip: 12px;
+  --pad: 16px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--white);
+  color: var(--graphite);
+  font: 500 15px/1.45 Manrope, system-ui, sans-serif;
+}
+
+main { padding: 0 var(--pad) calc(96px + var(--safe-bottom)); max-width: 520px; margin: 0 auto; }
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+h1, h2, .wordmark, .facts strong { font-family: Unbounded, Manrope, sans-serif; font-weight: 800; }
+h1 { font-size: 25px; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 17px; line-height: 1.3; margin: 28px 0 12px; }
+
+/* шапка */
+.top { display: flex; align-items: center; gap: 10px; height: 64px; }
+.mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-chip); background: var(--orange); color: var(--white); }
+.mark svg { width: 21px; height: 21px; stroke-width: 2.4; }
+.wordmark { font-size: 18px; }
+
+/* банер */
+.hero { position: relative; background: var(--yellow); border-radius: var(--r-card); padding: 24px 20px 20px; overflow: hidden; }
+.hero p { margin-top: 12px; max-width: 54%; font-weight: 700; }
+.hero img { position: absolute; right: 6px; bottom: 10px; width: 36%; max-width: 150px; height: auto; pointer-events: none; }
+.hero .btn { margin-top: 20px; max-width: 62%; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 16px;
+  border-radius: var(--r-button);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.btn-dark { background: var(--graphite); color: var(--white); }
+
+/* ціна й термін */
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.card { background: var(--gray); border-radius: var(--r-card); padding: 18px; }
+.facts strong { display: block; font-size: 22px; line-height: 1.25; }
+.facts span { display: block; margin-top: 4px; color: var(--muted); font-weight: 700; font-size: 13px; }
+
+.facts .star { width: 14px; height: 14px; vertical-align: -2px; color: var(--orange); }
+
+/* теми */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.chips li { background: var(--gray); border-radius: var(--r-chip); padding: 10px 14px; font-weight: 700; font-size: 14px; }
+.chips .soon { background: var(--white); box-shadow: inset 0 0 0 2px var(--gray); color: var(--muted); }
+
+/* друг */
+.referral {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: var(--r-card);
+  background: var(--graphite);
+  color: var(--white);
+  text-align: left;
+}
+.referral b { display: block; font-weight: 800; font-size: 17px; }
+.referral small { display: block; margin-top: 2px; font-size: 13px; opacity: 0.75; }
+.referral svg { color: var(--orange); stroke-width: 2.4; }
+
+.stub { color: var(--muted); }
+
+/* нижнє меню */
+.tabs {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 8px calc(6px + var(--safe-bottom));
+  background: var(--white);
+  border-top: 1px solid var(--gray);
+}
+.tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+.tabs button[aria-current="page"] { color: var(--graphite); font-weight: 800; }
+.tabs button[aria-current="page"] svg { color: var(--orange); }
+
+/* відгук на дотик */
+.btn, .referral, .tabs button { transition: transform 140ms var(--ease-out); }
+.btn:active, .referral:active, .tabs button:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .referral, .tabs button { transition: none; }
+}
