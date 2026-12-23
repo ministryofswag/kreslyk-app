@@ -7,6 +7,7 @@ const tabs = [...document.querySelectorAll('[data-tab]')];
 // головна дія кожного екрана — вона ж на MainButton (null — кнопки немає)
 const MAIN = {
   home: { text: 'Замовити креслення', go: 'new' },
+  balance: { text: 'Поповнити баланс', run: topUp },
 };
 
 // бот відкриває застосунок з #розділом; Telegram дописує до hash свої параметри
@@ -45,6 +46,27 @@ document.addEventListener('click', e => {
   if (go || tab) show(go || tab);
 });
 
+// поповнення: поки що лише вигляд (+20% за промокодом показується на прикладі)
+const promo = document.getElementById('promo');
+let amount = 250;
+
+function showCredit() {
+  const bonus = promo.value.trim() ? 0.2 : 0;
+  document.getElementById('credit').textContent = `${Math.round(amount * (1 + bonus))} грн`;
+}
+
+function topUp() {
+  const text = 'Поповнення ще не підключене.';
+  tg?.isVersionAtLeast('6.2') ? tg.showAlert(text) : alert(text);
+}
+
+promo.addEventListener('input', showCredit);
+document.querySelectorAll('[data-amount]').forEach(button => button.addEventListener('click', () => {
+  amount = Number(button.dataset.amount);
+  document.querySelectorAll('[data-amount]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  showCredit();
+}));
+
 const first = screenFromHash();
 
 if (tg) {
@@ -55,7 +77,11 @@ if (tg) {
     tg.setBackgroundColor('#FFFFFF');
     tg.BackButton.onClick(() => { haptic('tap'); show('home'); });
   }
-  tg.MainButton.onClick(() => { haptic('tap'); if (MAIN[current]) show(MAIN[current].go); });
+  tg.MainButton.onClick(() => {
+    haptic('tap');
+    const main = MAIN[current];
+    if (main) main.run ? main.run() : show(main.go);
+  });
 }
 
 show(first);
