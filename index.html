@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -23,7 +23,9 @@
     <symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 10.5h6M9 13.5h6M10 8.5c2.5-1.5 5 0 4 2l-4 3c-1 2 1.500 3.500 4 2"/></symbol>
     <symbol id="i-money" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM6.500 10v.01M17.500 14v.01"/></symbol>
     <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M5 4v16h16zM9 13v3h3z"/></symbol>
-    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.500l-8.200 8.200a5 5 0 0 1-7.100-7.100l8.600-8.600a3.300 3.300 0 0 1 4.700 4.700l-8.600 8.600a1.700 1.700 0 0 1-2.400-2.400l7.900-7.900"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></symbol>
+    <symbol id="i-clip"viewBox="0 0 24 24"><path d="M20 11.500l-8.200 8.200a5 5 0 0 1-7.100-7.100l8.600-8.600a3.300 3.300 0 0 1 4.700 4.700l-8.600 8.600a1.700 1.700 0 0 1-2.400-2.400l7.900-7.900"/></symbol>
     <symbol id="i-file"viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H5V4zM14 3v5h5M12 18v-6M9 14.500l3-3 3 3"/></symbol>
     <symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 7h4l1.500-2.500h5L16 7h4v12H4zM12 16a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z"/></symbol>
     <symbol id="t-poly" viewBox="0 0 24 24"><path d="M12 3L3 18l11 3 7-6zM12 3l2 18M3 18l18-3"/></symbol>
@@ -43,16 +45,17 @@
       <header class="top">
         <div class="logo" role="img" aria-label="Креслик">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#202124" d="M0 0h6v24H0zM8 13.500l6-2.500L23.500 24h-8z"/>
+            <path fill="currentColor" d="M0 0h6v24H0zM8 13.500l6-2.500L23.500 24h-8z"/>
             <g transform="translate(6.500 14.500) rotate(-45)">
               <path fill="#FFD447" d="M0 0l7-4.400v8.800z"/>
-              <path fill="#202124" d="M0 0l3-1.900v3.800z"/>
+              <path fill="currentColor" d="M0 0l3-1.900v3.800z"/>
               <path fill="#FF6B35" d="M7 -4.400h10v8.800H7z"/>
-              <path fill="#202124" d="M18.200 -4.400h1.800a2.6 2.6 0 0 1 2.6 2.6v3.600a2.6 2.6 0 0 1-2.6 2.6h-1.800z"/>
+              <path fill="currentColor" d="M18.200 -4.400h1.800a2.6 2.6 0 0 1 2.6 2.6v3.600a2.6 2.6 0 0 1-2.6 2.6h-1.800z"/>
             </g>
           </svg>
           <span aria-hidden="true">реслик</span>
         </div>
+        <button class="theme" aria-label="Темна тема" aria-pressed="false"><svg class="moon"><use href="#i-moon"/></svg><svg class="sun"><use href="#i-sun"/></svg></button>
       </header>
 
       <div class="hero">
@@ -126,7 +129,7 @@
       </div>
     </section>
     <section class="screen" data-screen="balance" hidden>
-      <p class="demo">Приклад вигляду: дані й оплата ще не підключені.</p>
+      <p class="demo">Поповнення звідси ще не підключене: кнопка «Баланс» у чаті бота.</p>
       <div class="total">
         <div class="rain" aria-hidden="true">
           <svg style="--x:6%;--s:26px;--d:9s;--w:-1s;--y:20px"><use href="#i-ruler"/></svg>
@@ -139,7 +142,7 @@
           <svg style="--x:93%;--s:18px;--d:12.5s;--w:-3s;--y:0px"><use href="#i-ruler"/></svg>
         </div>
         <span>Твій баланс</span>
-        <strong>350&nbsp;грн</strong>
+        <strong data-me="balance">—</strong>
       </div>
 
       <h2>Поповнити</h2>
@@ -153,48 +156,40 @@
 
       <h2>Твої друзі</h2>
       <div class="facts">
-        <div class="card"><strong>3</strong><span>приведено людей</span></div>
-        <div class="card"><strong>100&nbsp;грн</strong><span>отримано за них</span></div>
+        <div class="card"><strong data-me="friends">—</strong><span>приведено людей</span></div>
+        <div class="card"><strong data-me="earned">—</strong><span>отримано за них</span></div>
       </div>
-      <ul class="people">
-        <li><span>Друг 1<small>замовив</small></span><b>+50 грн</b></li>
-        <li><span>Друг 2<small>замовив</small></span><b>+50 грн</b></li>
-        <li><span>Друг 3<small>ще не замовив</small></span><b class="none">0 грн</b></li>
-      </ul>
+      <ul class="people" id="friends-list"></ul>
     </section>
     <section class="screen" data-screen="profile" hidden>
       <div class="who">
         <span class="avatar" id="avatar">Т</span>
         <h1 id="name">Твій профіль</h1>
       </div>
-      <p class="demo">Баланс і замовлення тут поки для прикладу.</p>
+      <p class="demo" id="offline" hidden>Зв’язку з ботом немає. Відкрий застосунок з нового меню (/start).</p>
       <div class="facts">
-        <button class="card" data-go="balance"><strong>350&nbsp;грн</strong><span>баланс</span></button>
-        <div class="card"><strong>2</strong><span>замовлення</span></div>
+        <button class="card" data-go="balance"><strong data-me="balance">—</strong><span>баланс</span></button>
+        <div class="card"><strong data-me="count">—</strong><span>замовлень</span></div>
       </div>
+      <button class="btn btn-dark wide" data-go="admin" id="to-admin" hidden>Адмінка</button>
+      <button class="row theme" aria-pressed="false"><span>Темна тема</span><i class="switch"></i></button>
 
       <h2>Останні замовлення</h2>
-      <article class="order">
-        <header><b>Замовлення №2</b><span class="status">Креслимо</span></header>
-        <p>Взаємний перетин, варіант 7</p>
-        <ol class="steps"><li class="done">Прийнято</li><li class="done">Креслимо</li><li>Перевірка</li><li>Готово</li></ol>
-      </article>
-      <article class="order">
-        <header><b>Замовлення №1</b><span class="status ready">Готово</span></header>
-        <p>Розгортка, варіант 3</p>
-        <ol class="steps"><li class="done">Прийнято</li><li class="done">Креслимо</li><li class="done">Перевірка</li><li class="done">Готово</li></ol>
-        <div class="files">
-          <button data-file><svg><use href="#i-orders"/></svg>PDF</button>
-          <button data-file><svg><use href="#i-orders"/></svg>DXF</button>
-        </div>
-        <button class="redo" data-file>Переробити, залишилось 2</button>
-      </article>
+      <div id="orders"></div>
     </section>
     <section class="screen" data-screen="friends" hidden>
       <h1>Приведи друга</h1>
       <p class="lead">Ти отримаєш 50&nbsp;грн на баланс, коли друг зробить замовлення.</p>
       <p class="link" id="reflink">Посилання з'явиться, коли відкриєш застосунок у боті.</p>
       <button class="btn btn-dark wide" id="copy">Копіювати посилання</button>
+    </section>
+    <section class="screen" data-screen="admin" hidden>
+      <h1>Адмінка</h1>
+      <div class="totals" id="totals"></div>
+      <input id="search" type="search" placeholder="Ім'я, @username або id" aria-label="Пошук людини" autocomplete="off" enterkeyhint="search">
+      <div id="users"></div>
+      <h2>Останні зміни балансу</h2>
+      <ul class="people" id="log"></ul>
     </section>
     <section class="screen" data-screen="support" hidden>
       <h1>Підтримка</h1>
@@ -221,6 +216,6 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

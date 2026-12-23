@@ -33,6 +33,8 @@ function show(id) {
     else t.removeAttribute('aria-current');
   });
   window.scrollTo(0, 0);
+  if (id === 'admin') loadAdmin();
+  if (id === 'profile' || id === 'balance') loadMe();
   if (!tg) return;
   if (tg.isVersionAtLeast('6.1')) id === 'home' ? tg.BackButton.hide() : tg.BackButton.show();
   const main = MAIN[id];
@@ -85,9 +87,6 @@ function submitOrder() {
   }
   notify('Замовлення звідси ще не надсилається. Поки що оформи його в чаті бота.');
 }
-
-document.querySelectorAll('[data-file]').forEach(button =>
-  button.addEventListener('click', () => notify('Це приклад: файли з’являться тут після підключення сервера.')));
 
 // профіль і реферальне посилання: ім'я та id дає Telegram
 const user = tg?.initDataUnsafe?.user;
@@ -179,21 +178,200 @@ async function sendSupport() {
 
 document.getElementById('send').addEventListener('click', sendSupport);
 
+// ---------- тема: світла за замовчуванням, вибір запам'ятовується
+function setMode(mode) {
+  const dark = mode === 'dark';
+  document.documentElement.dataset.mode = mode;
+  document.querySelectorAll('.theme').forEach(b => b.setAttribute('aria-pressed', String(dark)));
+  const color = dark ? '#151618' : '#FFFFFF';
+  if (tg?.isVersionAtLeast('6.1')) {
+    tg.setHeaderColor(color);
+    tg.setBackgroundColor(color);
+  }
+  if (tg?.isVersionAtLeast('7.10')) tg.setBottomBarColor(color);
+  try { localStorage.setItem('mode', mode); } catch { /* сховище вимкнене — тема до закриття */ }
+}
+document.querySelectorAll('.theme').forEach(b => b.addEventListener('click',
+  () => setMode(document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark')));
+
+// ---------- дані з бота
+async function api(path, fields = {}) {
+  if (!server || !tg?.initData) throw new Error('offline');
+  const form = new FormData();
+  form.append('initData', tg.initData);
+  Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+  const answer = await fetch(`${server}${path}`, { method: 'POST', body: form, signal: AbortSignal.timeout?.(30000) });
+  return answer.json();
+}
+
+// імена й тексти з бази — лише через textContent
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+const money = n => `${n.toLocaleString('uk-UA')} грн`;
+
+const STATUS = {
+  new: ['Чекає оплати', 1], waiting_payment: ['Чекає оплати', 1], rejected: ['Не оплачено', 1],
+  paid: ['Креслимо', 2], done: ['Готово', 4], refunded: ['Повернено', 0],
+};
+
+function orderCard(order) {
+  const [label, done] = STATUS[order.status] || [order.status, 0];
+  const card = el('article', { className: 'order' },
+    el('header', {},
+      el('b', { textContent: `Замовлення №${order.id}` }),
+      el('span', { className: `status${order.status === 'done' ? ' ready' : ''}`, textContent: label })),
+    el('p', { textContent: order.title + (order.variant ? `, варіант ${order.variant}` : '') }),
+    el('ol', { className: 'steps' }, ...['Прийнято', 'Креслимо', 'Перевірка', 'Готово']
+      .map((step, i) => el('li', { className: i < done ? 'done' : '', textContent: step }))));
+  if (order.status === 'done') {
+    const send = el('button', { className: 'redo send', textContent: 'Надіслати PDF і DXF у чат' });
+    send.addEventListener('click', async () => {
+      send.disabled = true;
+      try {
+        const result = await api('/files', { oid: order.id });
+        notify(result.ok ? 'Надіслав у чат з ботом.' : result.error);
+      } catch {
+        notify('Не вдалося. Відкрий застосунок з нового меню (/start).');
+      }
+      send.disabled = false;
+    });
+    card.append(send);
+  }
+  return card;
+}
+
+async function loadMe() {
+  let me;
+  try {
+    me = await api('/me');
+    if (!me.ok) throw new Error(me.error);
+  } catch {
+    document.getElementById('offline').hidden = false;
+    return;
+  }
+  document.getElementById('offline').hidden = true;
+  const values = { balance: money(me.balance), count: me.count, friends: me.friends.length, earned: money(me.earned) };
+  Object.entries(values).forEach(([key, value]) =>
+    document.querySelectorAll(`[data-me="${key}"]`).forEach(node => { node.textContent = value; }));
+  document.getElementById('orders').replaceChildren(...(me.orders.length
+    ? me.orders.map(orderCard)
+    : [el('p', { className: 'empty', textContent: 'Замовлень ще немає.' })]));
+  document.getElementById('friends-list').replaceChildren(...me.friends.map(f => el('li', {},
+    el('span', {}, f.name || 'Друг', el('small', { textContent: f.paid ? 'замовив' : 'ще не замовив' })))));
+  document.getElementById('to-admin').hidden = !me.admin;
+}
+
+// ---------- адмінка (права перевіряє сервер)
+const search = document.getElementById('search');
+let openUser = null;
+let searchTimer;
+
+async function loadAdmin() {
+  const list = document.getElementById('users');
+  let data;
+  try {
+    data = await api('/admin/users', { q: search.value });
+    if (!data.ok) return list.replaceChildren(el('p', { className: 'empty', textContent: data.error }));
+  } catch {
+    return list.replaceChildren(el('p', { className: 'empty', textContent: 'Зв’язку з ботом немає. Відкрий застосунок з нового меню (/start).' }));
+  }
+  const totals = [[data.total.users, 'людей'], [data.total.paid, 'оплачених замовлень'], [money(data.total.money), 'на балансах']];
+  document.getElementById('totals').replaceChildren(...totals.map(([value, label]) =>
+    el('div', { className: 'card' }, el('strong', { textContent: value }), el('span', { textContent: label }))));
+  list.replaceChildren(...data.users.map(person));
+  if (!data.users.length) list.replaceChildren(el('p', { className: 'empty', textContent: 'Нікого не знайдено.' }));
+  else if (data.found > data.users.length) {
+    list.append(el('p', { className: 'empty', textContent: `Показано ${data.users.length} з ${data.found} — уточни пошук.` }));
+  }
+  const names = new Map(data.users.map(u => [u.uid, u.name]));
+  document.getElementById('log').replaceChildren(...data.log.map(entry => el('li', {},
+    el('span', {}, names.get(entry.uid) || `id ${entry.uid}`, el('small', {
+      textContent: new Date(entry.created * 1000).toLocaleString('uk-UA', { dateStyle: 'short', timeStyle: 'short' })
+        + (entry.reason ? ` · ${entry.reason}` : ''),
+    })),
+    el('b', { textContent: `${entry.delta > 0 ? '+' : '−'}${money(Math.abs(entry.delta))}` }))));
+}
+
+function person(user) {
+  const name = user.name || 'Без імені';
+  const head = el('button', {},
+    el('span', {}, name, el('small', { textContent: `${user.username ? '@' + user.username : 'id ' + user.uid} · замовлень: ${user.orders}` })),
+    el('b', { textContent: money(user.balance) }));
+  const box = el('div', { className: 'person' }, head);
+  head.addEventListener('click', () => {
+    const opened = box.querySelector('.edit');
+    document.querySelectorAll('.person .edit').forEach(node => node.remove());
+    openUser = opened ? null : user.uid;
+    if (!opened) box.append(editor(user, name));
+  });
+  if (user.uid === openUser) box.append(editor(user, name));
+  return box;
+}
+
+function editor(user, name) {
+  const amount = el('input', { type: 'text', inputMode: 'numeric', placeholder: 'Сума, грн', autocomplete: 'off' });
+  const reason = el('input', { type: 'text', placeholder: 'Причина (необов’язково)', maxLength: 200 });
+  const tell = el('input', { type: 'checkbox', checked: true });
+  const add = el('button', { className: 'btn add', textContent: 'Нарахувати' });
+  const take = el('button', { className: 'btn', textContent: 'Списати' });
+
+  async function change(sign) {
+    const sum = Number(amount.value.trim());
+    if (!Number.isInteger(sum) || sum <= 0) return notify('Введи суму цілим числом гривень.');
+    const question = `${sign > 0 ? 'Нарахувати' : 'Списати'} ${money(sum)} — ${name} (id ${user.uid})?`;
+    if (!await confirmAction(question)) return;
+    add.disabled = take.disabled = true;
+    try {
+      const result = await api('/admin/balance', {
+        uid: user.uid, delta: sign * sum, reason: reason.value, notify: tell.checked ? '1' : '0',
+      });
+      if (!result.ok) notify(result.error);
+      else {
+        notify(`Готово. На балансі ${money(result.balance)}.` + (tell.checked && !result.told ? ' Повідомлення людині не дійшло.' : ''));
+        openUser = null;
+        await loadAdmin();
+      }
+    } catch {
+      notify('Немає відповіді. Перевір баланс у списку, перш ніж повторювати.');
+    }
+    add.disabled = take.disabled = false;
+  }
+  add.addEventListener('click', () => change(1));
+  take.addEventListener('click', () => change(-1));
+
+  return el('div', { className: 'edit' }, amount, reason,
+    el('label', { className: 'check' }, tell, 'Повідомити людину в боті'),
+    el('div', { className: 'actions' }, add, take));
+}
+
+function confirmAction(question) {
+  if (!tg?.isVersionAtLeast('6.2')) return Promise.resolve(confirm(question));
+  return new Promise(resolve => tg.showConfirm(question, resolve));
+}
+
+search.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(loadAdmin, 350);
+});
+
 const first = screenFromHash();
 
 if (tg) {
   tg.ready();
   tg.expand();
-  if (tg.isVersionAtLeast('6.1')) {
-    tg.setHeaderColor('#FFFFFF');
-    tg.setBackgroundColor('#FFFFFF');
-    tg.BackButton.onClick(() => { haptic('tap'); show('home'); });
-  }
+  if (tg.isVersionAtLeast('6.1')) tg.BackButton.onClick(() => { haptic('tap'); show('home'); });
   tg.MainButton.onClick(() => {
     haptic('tap');
     const main = MAIN[current];
     if (main) main.run ? main.run() : show(main.go);
   });
 }
+
+let saved = null;
+try { saved = localStorage.getItem('mode'); } catch { /* без сховища — світла */ }
+setMode(saved === 'dark' ? 'dark' : 'light');
 
 show(first);
