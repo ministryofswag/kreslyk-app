@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -103,7 +103,7 @@
 
     <section class="screen" data-screen="new" hidden>
       <h1>Нове замовлення</h1>
-      <p class="demo">Замовлення звідси ще не надсилається.</p>
+      <div id="form">
 
       <h2>Тема</h2>
       <div class="themes" role="group" aria-label="Тема">
@@ -121,15 +121,26 @@
         <label><input type="file" id="photos" accept="image/*" multiple><svg><use href="#i-photo"/></svg><b>Фото чи скрін</b><small data-default="до 10 штук">до 10 штук</small></label>
       </div>
       <input id="variant" type="text" inputmode="numeric" placeholder="Номер варіанту" autocomplete="off" aria-label="Номер варіанту">
-      <textarea id="comment" rows="3" placeholder="Коментар (необов'язково)" aria-label="Коментар"></textarea>
+      <textarea id="comment" rows="3" maxlength="3000" placeholder="Коментар або умова текстом" aria-label="Коментар"></textarea>
 
       <div class="summary">
         <span>До оплати з балансу</span>
-        <strong>250&nbsp;грн</strong>
+        <strong data-me="price">250&nbsp;грн</strong>
+      </div>
+      <button class="btn btn-dark wide" id="order-send">Надіслати</button>
+      </div>
+
+      <div id="dialog" hidden>
+        <div id="bubbles" aria-live="polite"></div>
+        <p class="wait" id="wait" hidden>Розбираю завдання, це може зайняти кілька хвилин…</p>
+        <div id="reply" hidden>
+          <input id="answer" type="text" maxlength="500" placeholder="Твоя відповідь" autocomplete="off" enterkeyhint="send" aria-label="Відповідь">
+          <button class="btn btn-dark wide" id="answer-send">Відповісти</button>
+        </div>
+        <button class="redo" id="restart">Почати заново</button>
       </div>
     </section>
     <section class="screen" data-screen="balance" hidden>
-      <p class="demo">Поповнення звідси ще не підключене: кнопка «Баланс» у чаті бота.</p>
       <div class="total">
         <div class="rain" aria-hidden="true">
           <svg style="--x:6%;--s:26px;--d:9s;--w:-1s;--y:20px"><use href="#i-ruler"/></svg>
@@ -154,6 +165,23 @@
       <input id="custom" type="text" inputmode="numeric" placeholder="Своя сума, від 50 грн" autocomplete="off" enterkeyhint="done" aria-label="Своя сума">
       <input id="promo"type="text" placeholder="Промокод" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="done" aria-label="Промокод">
       <p class="result" aria-live="polite">На баланс прийде <b id="credit">250 грн</b></p>
+      <button class="btn btn-dark wide" id="topup">Поповнити</button>
+
+      <div class="payment" id="payment" hidden>
+        <p class="lead" id="payment-title"></p>
+        <button class="btn btn-dark wide" id="pay-stars"></button>
+        <button class="btn wide soft" id="pay-card">Переказом на картку</button>
+        <div id="card" hidden>
+          <p class="link" id="card-number"></p>
+          <p class="hint" id="card-details"></p>
+          <button class="btn wide soft" id="card-copy">Копіювати номер картки</button>
+          <label class="attach">
+            <input type="file" id="receipt" accept="image/*,.pdf,application/pdf">
+            <svg><use href="#i-clip"/></svg><span><b>Прикріпити квитанцію</b><small id="receipt-name">фото або PDF</small></span>
+          </label>
+          <button class="btn btn-dark wide" id="receipt-send">Надіслати квитанцію</button>
+        </div>
+      </div>
 
       <h2>Твої друзі</h2>
       <div class="facts">
@@ -177,6 +205,9 @@
 
       <h2>Останні замовлення</h2>
       <div id="orders"></div>
+
+      <h2>Історія балансу</h2>
+      <ul class="people" id="history"></ul>
     </section>
     <section class="screen" data-screen="friends" hidden>
       <h1>Приведи друга</h1>
@@ -217,6 +248,6 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

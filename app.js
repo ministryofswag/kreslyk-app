@@ -7,8 +7,8 @@ const tabs = [...document.querySelectorAll('[data-tab]')];
 // головна дія кожного екрана — вона ж на MainButton (null — кнопки немає)
 const MAIN = {
   home: { text: 'Замовити креслення', go: 'new' },
-  balance: { text: 'Поповнити баланс', run: topUp },
-  new: { text: 'Далі до оплати', run: submitOrder },
+  balance: { text: 'Поповнити', run: topUp },
+  new: { text: 'Надіслати', run: submitOrder },
   friends: { text: 'Копіювати посилання', run: copyLink },
   support: { text: 'Надіслати', run: sendSupport },
 };
@@ -35,6 +35,7 @@ function show(id) {
   window.scrollTo(0, 0);
   if (id === 'admin') loadAdmin();
   if (id === 'profile' || id === 'balance') loadMe();
+  if (id === 'new') { loadMe(); refreshOrder(); }
   if (!tg) return;
   if (tg.isVersionAtLeast('6.1')) id === 'home' ? tg.BackButton.hide() : tg.BackButton.show();
   const main = MAIN[id];
@@ -60,19 +61,16 @@ function choose(selector, button) {
   document.querySelectorAll(selector).forEach(b => b.setAttribute('aria-pressed', String(b === button)));
 }
 
-// поповнення й замовлення: поки що лише вигляд, сервера ще немає
-function topUp() {
-  notify('Поповнення звідси ще не підключене. Поки що — кнопка «Баланс» у чаті бота.');
-}
-
 const custom = document.getElementById('custom');
 const credit = document.getElementById('credit');
 document.querySelectorAll('[data-amount]').forEach(button => button.addEventListener('click', () => {
   choose('[data-amount]', button);
+  document.getElementById('payment').hidden = true;
   custom.value = '';
   credit.textContent = `${button.dataset.amount} грн`;
 }));
 custom.addEventListener('input', () => {
+  document.getElementById('payment').hidden = true;
   custom.value = custom.value.replace(/\D/g, '').slice(0, 5);
   choose('[data-amount]', null);
   const sum = Number(custom.value);
@@ -88,14 +86,6 @@ document.querySelectorAll('.uploads input').forEach(input => input.addEventListe
   label.classList.toggle('filled', files.length > 0);
   note.textContent = !files.length ? note.dataset.default : files.length === 1 ? files[0].name : `обрано: ${files.length}`;
 }));
-
-function submitOrder() {
-  if (!document.querySelector('[data-theme][aria-pressed="true"]')) return notify('Обери тему.');
-  if (![...document.querySelectorAll('.uploads input')].some(i => i.files.length)) {
-    return notify('Додай методичку або фото завдання.');
-  }
-  notify('Замовлення звідси ще не надсилається. Поки що оформи його в чаті бота.');
-}
 
 // профіль і реферальне посилання: ім'я та id дає Telegram
 const user = tg?.initDataUnsafe?.user;
@@ -204,12 +194,13 @@ document.querySelectorAll('.theme').forEach(b => b.addEventListener('click',
   () => setMode(document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark')));
 
 // ---------- дані з бота
-async function api(path, fields = {}) {
+async function api(path, fields = {}, files = []) {
   if (!server || !tg?.initData) throw new Error('offline');
   const form = new FormData();
   form.append('initData', tg.initData);
   Object.entries(fields).forEach(([key, value]) => form.append(key, value));
-  const answer = await fetch(`${server}${path}`, { method: 'POST', body: form, signal: AbortSignal.timeout?.(30000) });
+  files.forEach(([key, file]) => form.append(key, file, file.name));
+  const answer = await fetch(`${server}${path}`, { method: 'POST', body: form, signal: AbortSignal.timeout?.(files.length ? 120000 : 30000) });
   return answer.json();
 }
 
@@ -249,6 +240,11 @@ function orderCard(order) {
     });
     card.append(send);
   }
+  if (['new', 'waiting_payment', 'rejected'].includes(order.status)) {
+    const pay = el('button', { className: 'btn btn-dark wide', textContent: `Оплатити з балансу ${money(price)}` });
+    pay.addEventListener('click', () => payOrder(order.id, pay));
+    card.append(pay);
+  }
   return card;
 }
 
@@ -262,7 +258,9 @@ async function loadMe() {
     return;
   }
   document.getElementById('offline').hidden = true;
-  const values = { balance: money(me.balance), count: me.count, friends: me.friends.length, earned: money(me.earned) };
+  price = me.price;
+  balanceNow = me.balance;
+  const values = { price: money(me.price), balance: money(me.balance), count: me.count, friends: me.friends.length, earned: money(me.earned) };
   Object.entries(values).forEach(([key, value]) =>
     document.querySelectorAll(`[data-me="${key}"]`).forEach(node => { node.textContent = value; }));
   document.getElementById('orders').replaceChildren(...(me.orders.length
@@ -271,7 +269,208 @@ async function loadMe() {
   document.getElementById('friends-list').replaceChildren(...me.friends.map(f => el('li', {},
     el('span', {}, f.name || 'Друг', el('small', { textContent: f.paid ? 'замовив' : 'ще не замовив' })))));
   document.getElementById('to-admin').hidden = !me.admin;
+  document.getElementById('history').replaceChildren(...me.history.map(h => el('li', {},
+    el('span', {}, h.delta > 0 ? 'Зараховано' : 'Списано', el('small', {
+      textContent: `${new Date(h.created * 1000).toLocaleString('uk-UA', { dateStyle: 'short', timeStyle: 'short' })} · залишок ${money(h.balance)}`,
+    })),
+    el('b', { textContent: `${h.delta > 0 ? '+' : '−'}${money(Math.abs(h.delta))}` }))));
+  if (!me.history.length) {
+    document.getElementById('history').append(el('li', { className: 'empty', textContent: 'Операцій ще не було.' }));
+  }
 }
+
+// ---------- дії з ботом: кнопка неактивна, доки триває запит
+let price = 250;
+let balanceNow = 0;
+
+async function act(button, work) {
+  if (button.disabled) return;
+  button.disabled = true;
+  tg?.MainButton.showProgress();
+  try {
+    await work();
+  } catch {
+    notify('Зв’язку з ботом немає. Закрий застосунок і відкрий його з меню (/start).');
+  } finally {
+    button.disabled = false;
+    tg?.MainButton.hideProgress();
+  }
+}
+
+// відповідь сервера: помилку показуємо, успіх — true
+function ok(result) {
+  if (result.error) notify(result.error);
+  return result.ok;
+}
+
+async function payOrder(oid, button) {
+  if (!await confirmAction(`Списати ${money(price)} з балансу за замовлення №${oid}?`)) return;
+  await act(button, async () => {
+    if (!ok(await api('/pay', { oid }))) return;
+    notify('Оплачено. Замовлення в роботі.');
+    orderDone();
+    show('profile');
+  });
+}
+
+// ---------- замовлення
+const orderForm = document.getElementById('form');
+const dialog = document.getElementById('dialog');
+let poll;
+
+function submitOrder() {
+  if (!dialog.hidden) return;
+  const files = [...document.querySelectorAll('.uploads input')].flatMap(i => [...i.files]);
+  const comment = document.getElementById('comment').value.trim();
+  if (!files.length && comment.length < 20) return notify('Додай методичку чи фото або докладно опиши умову в коментарі.');
+  if (files.reduce((sum, f) => sum + f.size, 0) > 20 * 1024 * 1024) return notify('Файли завеликі: разом до 20 МБ.');
+  const theme = document.querySelector('[data-theme][aria-pressed="true"]');
+  act(document.getElementById('order-send'), async () => {
+    const sent = await api('/order', {
+      variant: document.getElementById('variant').value.trim(),
+      theme: theme ? theme.textContent.trim() : '',
+      comment,
+    }, files.map(f => ['files', f]));
+    if (ok(sent)) await refreshOrder();
+  });
+}
+
+function bubble(message) {
+  const node = el('div', { className: 'bubble' }, el('p', { textContent: message.text }));
+  message.buttons.forEach(button => {
+    const control = el('button', { className: 'btn wide soft', textContent: button.text });
+    control.addEventListener('click', () => {
+      if (button.data.startsWith('pay:')) return payOrder(Number(button.data.slice(4)), control);
+      if (button.data === 'bal') return show('balance');
+      act(control, async () => {
+        if (ok(await api('/order/press', { data: button.data }))) await refreshOrder();
+      });
+    });
+    node.append(control);
+  });
+  return node;
+}
+
+async function refreshOrder() {
+  clearTimeout(poll);
+  let state;
+  try {
+    state = await api('/order/state');
+  } catch {
+    if (!dialog.hidden) poll = setTimeout(refreshOrder, 4000);
+    return;
+  }
+  if (!state.ok) return;
+  const active = state.busy || state.messages.length > 0;
+  orderForm.hidden = active;
+  dialog.hidden = !active;
+  document.getElementById('wait').hidden = !state.busy;
+  document.getElementById('reply').hidden = !state.input;
+  document.getElementById('bubbles').replaceChildren(...state.messages.map(bubble));
+  if (current === 'new' && tg) active ? tg.MainButton.hide() : tg.MainButton.show();
+  if (state.busy) poll = setTimeout(refreshOrder, 2000);
+}
+
+function orderDone() {
+  clearTimeout(poll);
+  dialog.hidden = true;
+  orderForm.hidden = false;
+  document.querySelectorAll('.uploads input').forEach(input => {
+    input.value = '';
+    input.dispatchEvent(new Event('change'));
+  });
+  document.getElementById('variant').value = document.getElementById('comment').value = '';
+}
+
+document.getElementById('order-send').addEventListener('click', submitOrder);
+const restart = document.getElementById('restart');
+restart.addEventListener('click', () => act(restart, async () => {
+  if (!ok(await api('/order/reset'))) return;
+  orderDone();
+  if (tg) tg.MainButton.show();
+}));
+const answer = document.getElementById('answer');
+const answerSend = document.getElementById('answer-send');
+answerSend.addEventListener('click', () => {
+  const text = answer.value.trim();
+  if (!text) return;
+  act(answerSend, async () => {
+    if (!ok(await api('/order/text', { text }))) return;
+    answer.value = '';
+    await refreshOrder();
+  });
+});
+answer.addEventListener('keydown', e => { if (e.key === 'Enter') answerSend.click(); });
+
+// ---------- поповнення
+const payment = document.getElementById('payment');
+const card = document.getElementById('card');
+const receipt = document.getElementById('receipt');
+let top_up = null;
+
+function topUp() {
+  const picked = document.querySelector('[data-amount][aria-pressed="true"]');
+  const uah = picked ? Number(picked.dataset.amount) : Number(custom.value);
+  if (!(uah >= 50 && uah <= 20000)) return notify('Сума — від 50 до 20000 грн.');
+  act(document.getElementById('topup'), async () => {
+    const result = await api('/topup', { uah, promo: document.getElementById('promo').value.trim() });
+    if (!ok(result)) return;
+    top_up = result;
+    if (result.promo_error) notify(result.promo_error);
+    credit.textContent = money(result.credit);
+    document.getElementById('payment-title').textContent =
+      `Поповнення №${result.tid}: ${money(result.uah)}, на баланс прийде ${money(result.credit)}.`;
+    document.getElementById('pay-stars').textContent = `Оплатити зірками: ${result.stars} ⭐`;
+    document.getElementById('pay-card').hidden = !result.card;
+    card.hidden = true;
+    payment.hidden = false;
+    payment.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+document.getElementById('topup').addEventListener('click', topUp);
+
+document.getElementById('pay-stars').addEventListener('click', e => act(e.currentTarget, async () => {
+  const result = await api('/topup/stars', { tid: top_up.tid });
+  if (!ok(result)) return;
+  tg.openInvoice(result.link, status => {
+    if (status !== 'paid') return;
+    payment.hidden = true;
+    notify('Оплачено. Баланс поповнено.');
+    setTimeout(loadMe, 1500);
+  });
+}));
+
+document.getElementById('pay-card').addEventListener('click', e => act(e.currentTarget, async () => {
+  const result = await api('/topup/card', { tid: top_up.tid });
+  if (!ok(result)) return;
+  document.getElementById('card-number').textContent = result.number;
+  document.getElementById('card-details').textContent = [
+    `Сума: ${money(result.uah)}`, result.holder && `Отримувач: ${result.holder}`, result.bank && `Банк: ${result.bank}`,
+    `Коментар до переказу: ${result.comment}`].filter(Boolean).join('\n');
+  card.hidden = false;
+}));
+
+document.getElementById('card-copy').addEventListener('click', () => {
+  const number = document.getElementById('card-number').textContent.replace(/\s/g, '');
+  navigator.clipboard.writeText(number).then(
+    () => notify('Номер скопійовано.'),
+    () => notify('Не вдалося скопіювати. Виділи номер вручну.'));
+});
+
+receipt.addEventListener('change', () => {
+  document.getElementById('receipt-name').textContent = receipt.files[0]?.name || 'фото або PDF';
+});
+
+document.getElementById('receipt-send').addEventListener('click', e => {
+  if (!receipt.files[0]) return notify('Прикріпи квитанцію.');
+  act(e.currentTarget, async () => {
+    if (!ok(await api('/topup/receipt', { tid: top_up.tid }, [['file', receipt.files[0]]]))) return;
+    receipt.value = '';
+    receipt.dispatchEvent(new Event('change'));
+    payment.hidden = true;
+    notify('Квитанцію отримано. Після перевірки гроші з’являться на балансі.');
+  });
+});
 
 // ---------- адмінка (права перевіряє сервер)
 const search = document.getElementById('search');

@@ -320,3 +320,14 @@ input:focus { outline: 0; border-color: var(--orange); }
 [data-mode="dark"] .btn-dark { background: var(--orange); }
 [data-mode="dark"] .hero .btn-dark { background: var(--ink); }
 [data-mode="dark"] .total > strong { color: var(--yellow); }
+
+/* замовлення й оплата */
+.soft { background: var(--surface); }
+.bubble { margin-top: 10px; padding: 18px; border-radius: var(--r-card); background: var(--surface); font-weight: 700; }
+.bubble p, .hint { white-space: pre-line; overflow-wrap: anywhere; }
+.bubble .soft { background: var(--raised); }
+.wait { margin-top: 16px; color: var(--muted); font-weight: 700; text-align: center; }
+.hint { margin-top: 10px; font-weight: 700; font-size: 14px; }
+#order-send, #restart { margin-top: 16px; }
+.order > .btn { margin-top: 14px; }
+.payment { margin-top: 16px; }
