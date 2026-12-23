@@ -10,6 +10,7 @@ const MAIN = {
   balance: { text: 'Поповнити баланс', run: topUp },
   new: { text: 'Далі до оплати', run: submitOrder },
   friends: { text: 'Копіювати посилання', run: copyLink },
+  support: { text: 'Надіслати', run: sendSupport },
 };
 
 function notify(text) {
@@ -105,6 +106,78 @@ function copyLink() {
 }
 
 document.getElementById('copy').addEventListener('click', copyLink);
+
+// підтримка: текст і файли йдуть на сервер бота, адресу якого бот передає в ?api=
+const query = new URLSearchParams(location.search);
+const server = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(query.get('api')) ? query.get('api') : '';
+const message = document.getElementById('message');
+const fileInput = document.getElementById('files');
+let files = [];
+let sending = false;
+
+function chooseKind(kind) {
+  choose('[data-kind]', document.querySelector(`[data-kind="${kind}"]`));
+}
+chooseKind(query.get('type') === 'problem' ? 'problem' : 'question');
+document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => chooseKind(b.dataset.kind)));
+
+function showFiles() {
+  document.getElementById('picked').replaceChildren(...files.map((file, i) => {
+    const item = document.createElement('li');
+    const name = document.createElement('span');
+    name.textContent = file.name;
+    const remove = document.createElement('button');
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', `Прибрати ${file.name}`);
+    remove.addEventListener('click', () => { files.splice(i, 1); showFiles(); });
+    item.append(name, remove);
+    return item;
+  }));
+}
+
+fileInput.addEventListener('change', () => {
+  files = files.concat([...fileInput.files]);
+  fileInput.value = '';
+  if (files.length > 5) notify('Не більше 5 файлів.');
+  files = files.slice(0, 5);
+  showFiles();
+});
+
+async function sendSupport() {
+  if (sending) return;
+  const text = message.value.trim();
+  if (!text && !files.length) return notify('Напиши, що сталося, або додай файл.');
+  if (files.reduce((sum, f) => sum + f.size, 0) > 20 * 1024 * 1024) return notify('Файли завеликі: разом до 20 МБ.');
+  if (!server || !tg?.initData) return notify('Зв’язку з ботом зараз немає. Відкрий застосунок з нового меню (/start).');
+
+  const form = new FormData();
+  form.append('initData', tg.initData);
+  form.append('type', document.querySelector('[data-kind][aria-pressed="true"]').dataset.kind);
+  form.append('text', text);
+  files.forEach(f => form.append('files', f, f.name));
+
+  const button = document.getElementById('send');
+  sending = button.disabled = true;
+  button.textContent = 'Надсилаю…';
+  tg.MainButton.showProgress();
+  try {
+    const answer = await fetch(`${server}/support`, { method: 'POST', body: form, signal: AbortSignal.timeout?.(120000) });
+    const result = await answer.json();
+    if (!result.ok) return notify(result.error);
+    message.value = '';
+    files = [];
+    showFiles();
+    notify('Надіслано. Відповідь прийде в чат з ботом.');
+  } catch {
+    notify('Не вдалося надіслати. Відкрий застосунок з нового меню (/start) і спробуй ще раз.');
+  } finally {
+    sending = button.disabled = false;
+    button.textContent = 'Надіслати';
+    tg.MainButton.hideProgress();
+  }
+}
+
+document.getElementById('send').addEventListener('click', sendSupport);
 
 const first = screenFromHash();
 
