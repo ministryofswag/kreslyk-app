@@ -230,8 +230,13 @@ input:focus { outline: 0; border-color: var(--orange); }
 .people .none { color: var(--muted); }
 
 /* друг */
-.bonus { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 196px; margin-top: 14px; padding: 20px; border-radius: var(--r-card); background: var(--yellow); color: var(--ink); }
-.bonus p { position: relative; z-index: 1; max-width: 50%; font-size: 14px; font-weight: 700; }
+.bonus { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 196px; margin-top: 14px; padding: 20px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
+/* рука з грошима хитається від плеча, купюри — трохи пізніше за руку */
+.offer { transform-origin: 268px 300px; animation: offer 1.1s ease-in-out infinite alternate; }
+.flutter { transform-origin: 356px 292px; animation: flutter 1.1s ease-in-out -2s infinite alternate; }
+@keyframes offer { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+@keyframes flutter { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.bonus p {position: relative; z-index: 1; max-width: 50%; font-size: 14px; font-weight: 700; }
 .bonus strong { display: block; margin-bottom: 6px; font: 800 26px/1.2 Unbounded, Manrope, sans-serif; white-space: nowrap; }
 /* Креслик визирає з правого краю: виїжджає при відкритті розділу, далі махає грошима */
 .bonus .peek { position: absolute; right: -68px; bottom: -78px; width: 204px; height: auto; overflow: visible; pointer-events: none; transform: rotate(-17deg); animation: peek .7s cubic-bezier(.22, 1.3, .36, 1) both; }
