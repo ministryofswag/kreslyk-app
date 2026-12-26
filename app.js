@@ -277,6 +277,9 @@ async function loadMe() {
     : [el('p', { className: 'empty', textContent: 'Замовлень ще немає.' })]));
   document.getElementById('friends-list').replaceChildren(...me.friends.map(f => el('li', {},
     el('span', {}, f.name || 'Друг', el('small', { textContent: f.paid ? 'замовив' : 'ще не замовив' })))));
+  if (!me.friends.length) {
+    document.getElementById('friends-list').append(el('li', { className: 'none', textContent: 'Поки нікого. Надішли посилання першому другу.' }));
+  }
   document.getElementById('to-admin').hidden = !me.admin;
   document.getElementById('history').replaceChildren(...me.history.map(h => el('li', {},
     el('span', {}, h.delta > 0 ? 'Зараховано' : 'Списано', el('small', {

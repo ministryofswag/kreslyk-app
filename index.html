@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -37,7 +37,8 @@
     <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16.5L16.5 3 21 7.5 7.5 21zM7 12.5l2 2M10 9.5l2 2M13 6.5l2 2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v3M4 7v11a1 1 0 0 0 1 1h15V8H6a2 2 0 0 1-2-1zM16 13.5h.01"/></symbol>
-    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S9.500 2.500 12 7c2.500-4.500 5-4 5-2.500S15 7 12 7z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></symbol>
+    <symbol id="i-gift"viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S9.500 2.500 12 7c2.500-4.500 5-4 5-2.500S15 7 12 7z"/></symbol>
     <symbol id="i-chevron"viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   </svg>
 
@@ -224,14 +225,32 @@
     <section class="screen" data-screen="friends" hidden>
       <h1>Приведи друга</h1>
       <div class="bonus">
-        <svg><use href="#i-gift"/></svg>
-        <strong>+50&nbsp;грн</strong>
-        <span>на баланс за кожного друга, який зробить замовлення</span>
+        <p><strong>+50&nbsp;грн</strong>тобі на баланс за кожного друга, який замовить креслення</p>
+        <svg class="peek" viewBox="-70 0 497 620" role="img" aria-label="Креслик визирає збоку й махає грошима">
+          <image href="kreslyk-body.png" width="427" height="620"/>
+          <g fill="none" stroke-linecap="round">
+            <path stroke="#1A1A1C" stroke-width="19" d="M84 301C62 314 34 312 23 290"/>
+            <g class="wave">
+              <path stroke="#1A1A1C" stroke-width="19" d="M23 290C13 275 11 258 13 244"/>
+              <g class="wrist">
+                <g transform="translate(14 232)" stroke="#1A1A1C" stroke-width="7">
+                  <g transform="rotate(-38)"><rect x="-31" y="-128" width="62" height="128" rx="7" fill="#5DBB72"/><circle cx="0" cy="-88" r="17" fill="#CDEFC9"/></g>
+                  <g transform="rotate(-8)"><rect x="-31" y="-136" width="62" height="136" rx="7" fill="#74CC86"/><circle cx="0" cy="-96" r="17" fill="#CDEFC9"/></g>
+                  <g transform="rotate(23)"><rect x="-31" y="-130" width="62" height="130" rx="7" fill="#8FDA9B"/><circle cx="0" cy="-90" r="19" fill="#E4F7DF"/><text x="0" y="-80" text-anchor="middle" font-size="28" font-weight="800" fill="#1A1A1C" stroke="none">₴</text></g>
+                </g>
+                <circle cx="14" cy="232" r="32" fill="#FDFBF7" stroke="#1A1A1C" stroke-width="11"/>
+                <path stroke="#1A1A1C" stroke-width="7" d="M-10 222q18 8 36-2M-8 240q16 7 32 0"/>
+              </g>
+            </g>
+          </g>
+        </svg>
       </div>
 
-      <p class="link" id="reflink">Посилання з'явиться, коли відкриєш застосунок у боті.</p>
+      <div class="reflink">
+        <div><small>Твоє посилання</small><p id="reflink">З'явиться, коли відкриєш застосунок у боті.</p></div>
+        <button id="copy" aria-label="Копіювати посилання"><svg><use href="#i-copy"/></svg></button>
+      </div>
       <button class="btn btn-dark wide" id="share">Надіслати другу</button>
-      <button class="btn wide soft" id="copy">Копіювати посилання</button>
 
       <h2>Як це працює</h2>
       <ol class="how">
@@ -281,6 +300,6 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
