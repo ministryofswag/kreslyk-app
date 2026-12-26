@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -64,24 +64,23 @@
         <h1>Скинь завдання&nbsp;— я&nbsp;накреслю</h1>
         <p>PDF і&nbsp;DXF за ГОСТом. Ідеально з&nbsp;першого&nbsp;разу.</p>
         <button class="btn btn-dark" data-go="new">Замовити креслення</button>
-        <svg class="mascot" viewBox="-45 0 472 620" role="img" aria-label="Олівчик Креслик махає рукою">
-          <g class="lean"><g class="breathe">
-          <image href="kreslyk-body.png" width="427" height="620"/>
-          <g fill="none" stroke-linecap="round">
-            <path stroke="#1A1A1C" stroke-width="19" d="M84 301C62 314 34 312 23 290"/>
-            <g class="wave">
-              <path stroke="#1A1A1C" stroke-width="19" d="M23 290C13 275 11 258 13 244"/>
-              <g class="wrist">
-              <path stroke="#1A1A1C" stroke-width="41" d="M14 222L-9 192M14 218L11 181M16 220L35 190M14 228L45 214"/>
-              <circle cx="14" cy="223" r="30" fill="#1A1A1C"/>
-              <path stroke="#FDFBF7" stroke-width="20" d="M14 222L-9 192M14 218L11 181M16 220L35 190M14 228L45 214"/>
-              <circle cx="14" cy="223" r="20" fill="#FDFBF7"/>
-              <path stroke="#1A1A1C" stroke-width="6" d="M2 194l6 13M24 193l-5 13"/>
-              </g>
-            </g>
-          </g>
-          </g></g>
-        </svg>
+        <!-- кожна рухома частина — окремий шар: його крутить відеокарта, без перемальовування (60 fps) -->
+        <div class="mascot layers" role="img" aria-label="Олівчик Креслик махає рукою">
+          <div class="l lean"><div class="l breathe">
+            <img class="l" src="kreslyk-body.png" alt="">
+            <svg class="l" viewBox="0 0 427 620" fill="none" stroke-linecap="round"><path stroke="#1A1A1C" stroke-width="19" d="M84 301C62 314 34 312 23 290"/></svg>
+            <div class="l wave">
+              <svg class="l" viewBox="0 0 427 620" fill="none" stroke-linecap="round"><path stroke="#1A1A1C" stroke-width="19" d="M23 290C13 275 11 258 13 244"/></svg>
+              <svg class="l wrist" viewBox="0 0 427 620" fill="none" stroke-linecap="round">
+                <path stroke="#1A1A1C" stroke-width="41" d="M14 222L-9 192M14 218L11 181M16 220L35 190M14 228L45 214"/>
+                <circle cx="14" cy="223" r="30" fill="#1A1A1C"/>
+                <path stroke="#FDFBF7" stroke-width="20" d="M14 222L-9 192M14 218L11 181M16 220L35 190M14 228L45 214"/>
+                <circle cx="14" cy="223" r="20" fill="#FDFBF7"/>
+                <path stroke="#1A1A1C" stroke-width="6" d="M2 194l6 13M24 193l-5 13"/>
+              </svg>
+            </div>
+          </div></div>
+        </div>
       </div>
 
       <div class="facts">
@@ -226,26 +225,17 @@
       <h1>Приведи друга</h1>
       <div class="bonus">
         <p><strong>+50&nbsp;грн</strong>тобі на баланс за кожного друга, який замовить креслення</p>
-        <svg class="peek" viewBox="0 0 427 620" role="img" aria-label="Креслик визирає збоку й махає грошима">
-          <!-- віддзеркалений, щоб рука з грошима була з боку тексту; знак ₴ віддзеркалено назад -->
-          <g transform="matrix(-1 0 0 1 427 0)">
-            <image href="kreslyk-peek.png" width="427" height="620"/>
-            <g class="offer">
-              <path fill="none" stroke="#1A1A1C" stroke-width="24" stroke-linecap="round" d="M266 299C288 314 322 312 358 290"/>
-              <g class="flutter" stroke="#1A1A1C" stroke-width="10" stroke-linejoin="round">
-                <g transform="translate(356 292) rotate(-27)"><rect x="-37" y="-160" width="74" height="200" rx="9" fill="#4FAE6A"/><rect x="-23" y="-146" width="46" height="172" rx="5" fill="none" stroke="#2C7A45" stroke-width="5"/></g>
-                <g transform="translate(356 292) rotate(-2)"><rect x="-37" y="-172" width="74" height="212" rx="9" fill="#6CC682"/><rect x="-23" y="-158" width="46" height="184" rx="5" fill="none" stroke="#2C7A45" stroke-width="5"/></g>
-                <g transform="translate(356 292) rotate(23)">
-                  <rect x="-37" y="-170" width="74" height="212" rx="9" fill="#92DB9F"/>
-                  <rect x="-23" y="-156" width="46" height="184" rx="5" fill="none" stroke="#2C7A45" stroke-width="5"/>
-                  <circle cx="0" cy="-112" r="25" fill="#E9F8E4" stroke-width="7"/>
-                  <text transform="translate(0 -100) scale(-1 1)" text-anchor="middle" font-size="35" font-weight="800" fill="#1A1A1C" stroke="none">₴</text>
-                </g>
-              </g>
-              <image href="kreslyk-glove.png" width="427" height="620"/>
-            </g>
-          </g>
-        </svg>
+        <div class="peek" role="img" aria-label="Креслик визирає збоку й махає грошима">
+          <!-- віддзеркалений, щоб рука з грошима була з боку тексту -->
+          <div class="layers flip">
+            <img class="l" src="kreslyk-peek.png" alt="">
+            <div class="l offer">
+              <svg class="l" viewBox="0 0 427 620"><path fill="none" stroke="#1A1A1C" stroke-width="24" stroke-linecap="round" d="M266 299C288 314 322 312 358 290"/></svg>
+              <img class="money" src="money.svg" alt="">
+              <img class="l" src="kreslyk-glove.png" alt="">
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="reflink">
@@ -302,6 +292,6 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
