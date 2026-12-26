@@ -230,6 +230,13 @@ input:focus { outline: 0; border-color: var(--orange); }
 .people .none { color: var(--muted); }
 
 /* друг */
+.bonus { margin-top: 14px; padding: 24px 20px; border-radius: var(--r-card); background: var(--yellow); color: var(--ink); text-align: center; }
+.bonus svg { width: 40px; height: 40px; }
+.bonus strong { display: block; margin-top: 6px; font: 800 32px/1.2 Unbounded, Manrope, sans-serif; }
+.bonus span { display: block; margin-top: 4px; font-weight: 700; }
+.how { list-style: none; counter-reset: how; display: grid; gap: 12px; font-weight: 700; font-size: 14px; }
+.how li { counter-increment: how; display: flex; align-items: center; gap: 12px; }
+.how li::before { content: counter(how); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); color: var(--orange); font-weight: 800; }
 .referral {
   display: flex;
   align-items: center;
@@ -254,12 +261,12 @@ input:focus { outline: 0; border-color: var(--orange); }
   position: fixed;
   inset: auto 0 0 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 6px 8px calc(6px + var(--safe-bottom));
+  grid-template-columns: repeat(6, 1fr);
+  padding: 6px 2px calc(6px + var(--safe-bottom));
   background: var(--bg);
   border-top: 1px solid var(--surface);
 }
-.tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+.tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; min-width: 0; font-size: 10px; font-weight: 700; color: var(--muted); }
 .tabs button[aria-current="page"] { color: var(--text); font-weight: 800; }
 .tabs button[aria-current="page"] svg { color: var(--orange); }
 

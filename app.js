@@ -9,7 +9,7 @@ const MAIN = {
   home: { text: 'Замовити креслення', go: 'new' },
   balance: { text: 'Поповнити', run: topUp },
   new: { text: 'Надіслати', run: submitOrder },
-  friends: { text: 'Копіювати посилання', run: copyLink },
+  friends: { text: 'Надіслати другу', run: shareLink },
   support: { text: 'Надіслати', run: sendSupport },
 };
 
@@ -34,7 +34,7 @@ function show(id) {
   });
   window.scrollTo(0, 0);
   if (id === 'admin') loadAdmin();
-  if (id === 'profile' || id === 'balance') loadMe();
+  if (id === 'profile' || id === 'balance' || id === 'friends') loadMe();
   if (id === 'new') { loadMe(); refreshOrder(); }
   if (!tg) return;
   if (tg.isVersionAtLeast('6.1')) id === 'home' ? tg.BackButton.hide() : tg.BackButton.show();
@@ -104,6 +104,15 @@ function copyLink() {
 }
 
 document.getElementById('copy').addEventListener('click', copyLink);
+
+// вікно Telegram «переслати» з готовим текстом
+function shareLink() {
+  if (!refLink) return notify('Відкрий застосунок із бота, щоб отримати посилання.');
+  const text = 'Креслик накреслить твоє креслення з нарисної геометрії. Замовляй тут:';
+  const url = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(text)}`;
+  tg.openTelegramLink(url);
+}
+document.getElementById('share').addEventListener('click', shareLink);
 
 // підтримка: текст і файли йдуть на сервер бота, адресу якого бот передає в ?api=
 const query = new URLSearchParams(location.search);

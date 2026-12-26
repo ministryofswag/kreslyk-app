@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -37,7 +37,8 @@
     <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16.5L16.5 3 21 7.5 7.5 21zM7 12.5l2 2M10 9.5l2 2M13 6.5l2 2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v3M4 7v11a1 1 0 0 0 1 1h15V8H6a2 2 0 0 1-2-1zM16 13.5h.01"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S9.500 2.500 12 7c2.500-4.500 5-4 5-2.500S15 7 12 7z"/></symbol>
+    <symbol id="i-chevron"viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   </svg>
 
   <main>
@@ -200,12 +201,6 @@
         </div>
       </div>
 
-      <h2>Твої друзі</h2>
-      <div class="facts">
-        <div class="card"><strong data-me="friends">—</strong><span>приведено людей</span></div>
-        <div class="card"><strong data-me="earned">—</strong><span>отримано за них</span></div>
-      </div>
-      <ul class="people" id="friends-list"></ul>
     </section>
     <section class="screen" data-screen="profile" hidden>
       <div class="who">
@@ -228,9 +223,29 @@
     </section>
     <section class="screen" data-screen="friends" hidden>
       <h1>Приведи друга</h1>
-      <p class="lead">Ти отримаєш 50&nbsp;грн на баланс, коли друг зробить замовлення.</p>
+      <div class="bonus">
+        <svg><use href="#i-gift"/></svg>
+        <strong>+50&nbsp;грн</strong>
+        <span>на баланс за кожного друга, який зробить замовлення</span>
+      </div>
+
       <p class="link" id="reflink">Посилання з'явиться, коли відкриєш застосунок у боті.</p>
-      <button class="btn btn-dark wide" id="copy">Копіювати посилання</button>
+      <button class="btn btn-dark wide" id="share">Надіслати другу</button>
+      <button class="btn wide soft" id="copy">Копіювати посилання</button>
+
+      <h2>Як це працює</h2>
+      <ol class="how">
+        <li>Надішли другу своє посилання</li>
+        <li>Друг відкриває бота за ним і оплачує перше замовлення</li>
+        <li>Тобі на баланс приходить 50&nbsp;грн</li>
+      </ol>
+
+      <h2>Твої друзі</h2>
+      <div class="facts">
+        <div class="card"><strong data-me="friends">—</strong><span>приведено людей</span></div>
+        <div class="card"><strong data-me="earned">—</strong><span>отримано за них</span></div>
+      </div>
+      <ul class="people" id="friends-list"></ul>
     </section>
     <section class="screen" data-screen="admin" hidden>
       <h1>Адмінка</h1>
@@ -261,10 +276,11 @@
     <button data-tab="home"><svg><use href="#i-home"/></svg>Головна</button>
     <button data-tab="new"><svg><use href="#i-orders"/></svg>Замовлення</button>
     <button data-tab="balance"><svg><use href="#i-wallet"/></svg>Баланс</button>
+    <button data-tab="friends"><svg><use href="#i-gift"/></svg>Друзі</button>
     <button data-tab="profile"><svg><use href="#i-friends"/></svg>Профіль</button>
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
