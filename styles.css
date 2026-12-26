@@ -73,12 +73,31 @@ h2 { font-size: 17px; line-height: 1.3; margin: 28px 0 12px; }
 .hero { position: relative; color: var(--ink); background: var(--yellow); border-radius: var(--r-card); padding: 24px 20px 20px; overflow: hidden; }
 .hero p { margin-top: 12px; max-width: 54%; font-weight: 700; }
 .hero .mascot { position: absolute; right: 6px; bottom: 10px; width: 40%; max-width: 166px; height: auto; overflow: visible; pointer-events: none; }
-/* махає двічі й відпочиває */
-.wave { transform-origin: 23px 290px; animation: wave 3s ease-in-out infinite; }
+/* живий Креслик: нахиляється й махає, потім відпочиває; кисть запізнюється за рукою; ступні на місці */
+.lean { transform-origin: 190px 590px; animation: lean 5s ease-in-out infinite; }
+.breathe { transform-origin: 190px 590px; animation: breathe 2.5s ease-in-out infinite; }
+.wave { transform-origin: 23px 290px; animation: wave 5s ease-in-out infinite; }
+.wrist { transform-origin: 13px 244px; animation: wrist 5s ease-in-out infinite; }
+@keyframes lean {
+  0%, 74%, 100% { transform: skewX(0); }
+  14% { transform: skewX(3.5deg); }
+  34% { transform: skewX(2deg); }
+  50% { transform: skewX(3deg); }
+  66% { transform: skewX(-1deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.015); }
+}
 @keyframes wave {
-  0%, 60%, 100% { transform: rotate(0); }
-  10%, 34% { transform: rotate(-22deg); }
-  22%, 46% { transform: rotate(14deg); }
+  0%, 66%, 100% { transform: rotate(0); }
+  12%, 32%, 52% { transform: rotate(-20deg); }
+  22%, 42% { transform: rotate(12deg); }
+}
+@keyframes wrist {
+  0%, 70%, 100% { transform: rotate(0); }
+  15%, 35%, 55% { transform: rotate(-12deg); }
+  25%, 45% { transform: rotate(14deg); }
 }
 .hero .btn { margin-top: 20px; max-width: 66%; }
 
@@ -266,7 +285,7 @@ input:focus { outline: 0; border-color: var(--orange); }
 
 @media (prefers-reduced-motion: reduce) {
   .rain svg { animation: none; top: var(--y); }
-  .wave { animation: none; }
+  .lean, .breathe, .wave, .wrist { animation: none; }
   .btn, .referral, .tabs button, .amounts button { transition: none; }
 }
 
