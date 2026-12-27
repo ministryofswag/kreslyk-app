@@ -234,10 +234,11 @@ input:focus { outline: 0; border-color: var(--orange); }
 .people .none { color: var(--muted); }
 
 /* друг */
-.bonus { position: relative; overflow: hidden; min-height: 318px; margin-top: 14px; padding: 12px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
+.bonus { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 196px; margin-top: 14px; padding: 20px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
 .flip { transform: scaleX(-1); }
-.bonus p {position: relative; z-index: 2; padding: 14px 16px; border-radius: 16px; background: var(--graphite); color: var(--white); font-size: 14px; line-height: 1.4; font-weight: 700; text-align: center; text-wrap: balance; box-shadow: 0 6px 16px rgb(32 33 36 / 0.25); }
-.bonus strong { display: block; margin-bottom: 6px; font: 800 26px/1.2 Unbounded, Manrope, sans-serif; white-space: nowrap; color: var(--yellow); }
+/* білі літери з темним контуром, як у Креслика: читаються й поверх купюр */
+.bonus p { position: relative; z-index: 2; max-width: 52%; color: var(--white); font-size: 15px; line-height: 1.35; font-weight: 800; text-shadow: 2.2px 0.0px 0 var(--ink), 2.1px 0.7px 0 var(--ink), 1.8px 1.3px 0 var(--ink), 1.3px 1.8px 0 var(--ink), 0.7px 2.1px 0 var(--ink), 0.0px 2.2px 0 var(--ink), -0.7px 2.1px 0 var(--ink), -1.3px 1.8px 0 var(--ink), -1.8px 1.3px 0 var(--ink), -2.1px 0.7px 0 var(--ink), -2.2px 0.0px 0 var(--ink), -2.1px -0.7px 0 var(--ink), -1.8px -1.3px 0 var(--ink), -1.3px -1.8px 0 var(--ink), -0.7px -2.1px 0 var(--ink), -0.0px -2.2px 0 var(--ink), 0.7px -2.1px 0 var(--ink), 1.3px -1.8px 0 var(--ink), 1.8px -1.3px 0 var(--ink), 2.1px -0.7px 0 var(--ink), 0 4px 0 var(--ink); }
+.bonus strong { display: block; margin-bottom: 8px; font: 800 28px/1.2 Unbounded, Manrope, sans-serif; white-space: nowrap; text-shadow: 3.2px 0.0px 0 var(--ink), 3.1px 0.8px 0 var(--ink), 2.8px 1.6px 0 var(--ink), 2.3px 2.3px 0 var(--ink), 1.6px 2.8px 0 var(--ink), 0.8px 3.1px 0 var(--ink), 0.0px 3.2px 0 var(--ink), -0.8px 3.1px 0 var(--ink), -1.6px 2.8px 0 var(--ink), -2.3px 2.3px 0 var(--ink), -2.8px 1.6px 0 var(--ink), -3.1px 0.8px 0 var(--ink), -3.2px 0.0px 0 var(--ink), -3.1px -0.8px 0 var(--ink), -2.8px -1.6px 0 var(--ink), -2.3px -2.3px 0 var(--ink), -1.6px -2.8px 0 var(--ink), -0.8px -3.1px 0 var(--ink), -0.0px -3.2px 0 var(--ink), 0.8px -3.1px 0 var(--ink), 1.6px -2.8px 0 var(--ink), 2.3px -2.3px 0 var(--ink), 2.8px -1.6px 0 var(--ink), 3.1px -0.8px 0 var(--ink), 0 6px 0 var(--ink); }
 /* Креслик залітає з правого краю, далі по колу стріляє грошима */
 .bonus .peek { position: absolute; z-index: 1; right: -68px; bottom: -78px; width: 204px; pointer-events: none; will-change: transform; transform: rotate(-17deg); animation: peek .9s cubic-bezier(.22, 1.25, .36, 1) both; }
 @keyframes peek { from { transform: translate(120%, -30%) rotate(-48deg); } to { transform: rotate(-17deg); } }
