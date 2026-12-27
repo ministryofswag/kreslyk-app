@@ -236,10 +236,10 @@ input:focus { outline: 0; border-color: var(--orange); }
 /* друг */
 .bonus { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 196px; margin-top: 14px; padding: 20px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
 .flip { transform: scaleX(-1); }
-/* білі літери з темним контуром, як у Креслика: читаються й поверх купюр */
-.bonus .words { position: relative; z-index: 2; width: 184px; max-width: 58%; height: auto; overflow: visible; margin-left: -4px; }
-.words text { fill: var(--white); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; font: 800 15px Manrope, system-ui, sans-serif; }
-.words .sum { stroke-width: 6; font: 800 28px Unbounded, Manrope, sans-serif; }
+.bonus p { position: relative; z-index: 2; max-width: 50%; font-size: 14px; line-height: 1.4; font-weight: 700; }
+/* м'яка димка кольору фону: купюри за текстом бліднуть, меж не видно */
+.bonus p::before { content: ""; position: absolute; z-index: -1; inset: -22px -30px; background: radial-gradient(closest-side, rgb(244 179 35 / 0.72) 66%, rgb(244 179 35 / 0)); pointer-events: none; }
+.bonus strong { display: block; margin-bottom: 8px; font: 800 28px/1.2 Unbounded, Manrope, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
 /* Креслик залітає з правого краю, далі по колу стріляє грошима */
 .bonus .peek { position: absolute; z-index: 1; right: -68px; bottom: -78px; width: 204px; pointer-events: none; will-change: transform; transform: rotate(-17deg); animation: peek .9s cubic-bezier(.22, 1.25, .36, 1) both; }
 @keyframes peek { from { transform: translate(120%, -30%) rotate(-48deg); } to { transform: rotate(-17deg); } }
