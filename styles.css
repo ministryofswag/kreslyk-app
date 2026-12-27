@@ -236,11 +236,11 @@ input:focus { outline: 0; border-color: var(--orange); }
 /* друг */
 .bonus { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 196px; margin-top: 14px; padding: 20px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
 .flip { transform: scaleX(-1); }
-/* Креслика можна торкнути: підстрибне (alive.js); кнопка лишається поверх нього */
+/* Креслика можна торкнути: замружиться (alive.js); кнопка лишається поверх нього */
 .hero .btn { position: relative; z-index: 1; }
 .hero .mascot, .bonus .peek { pointer-events: auto; cursor: pointer; }
 .face .gaze { transition: transform .16s ease-out; }
-.face .brow { transform-box: fill-box; }
+.face .gaze image, .face .brow image { pointer-events: none; }
 .bonus p { position: relative; z-index: 2; max-width: 50%; font-size: 14px; line-height: 1.4; font-weight: 700; }
 /* м'яка димка кольору фону: купюри за текстом бліднуть, меж не видно */
 .bonus p::before { content: ""; position: absolute; z-index: -1; inset: -22px -30px; background: radial-gradient(closest-side, rgb(244 179 35 / 0.72) 66%, rgb(244 179 35 / 0)); pointer-events: none; }
