@@ -1,4 +1,4 @@
-// Грошова пушка в «Друзях»: постріли з віддачею й купюри з фізикою паперу.
+// Грошова пушка в «Друзях»: постріли й купюри з фізикою паперу.
 // Купюра — гнучкий аркуш у псевдо-3D: повітря гальмує її впоперек значно сильніше, ніж уздовж,
 // тому після пострілу вона летить ребром, різко «ловить повітря», а далі планерує з боку в бік.
 (() => {
@@ -9,7 +9,6 @@
   const ctx = canvas.getContext('2d');
   const muzzle = card.querySelector('#muzzle');
   const aim = card.querySelector('#aim');
-  const kick = card.querySelector('.recoil');
   const feed = card.querySelector('.feed');
 
   const LENGTH = 50, WIDTH = 26, STRIPS = 7;
@@ -56,7 +55,7 @@
     { front: texture('#E9E2F5', '#523A86', '#A996CF'), back: texture('#E9E2F5', '#66509A', '#BFB0DD', true), edge: '#4A3872' },
   ];
 
-  let notes = [], sparks = [], running = false, clock = 0, last = 0, carry = 0, shotAt = -9, next = FIRST, count = 0;
+  let notes = [], sparks = [], running = false, clock = 0, last = 0, carry = 0, next = FIRST, count = 0;
 
   function fire() {
     const box = canvas.getBoundingClientRect();
@@ -75,7 +74,6 @@
       curl: rand(-5, 5), ripple: rand(0, 7),
     });
     sparks.push({ x, y, dir, age: 0, seed: rand(0, 7) });
-    shotAt = clock;
   }
 
   function move(n, dt) {
@@ -202,8 +200,6 @@
   }
 
   function gun() {
-    const k = Math.exp(-(clock - shotAt) / 0.045);
-    kick.style.transform = k > 0.01 ? `translate(${-3.4 * k}%, ${1.5 * k}%) rotate(${-6 * k}deg)` : '';
     const ready = smooth(1 - (next - clock) / (EVERY * 0.7));   // наступна купюра виповзає зі щілини
     feed.style.transform = `translateX(${-22 + 30 * ready}px)`;
   }
@@ -246,6 +242,6 @@
   }).observe(card);
 
   new MutationObserver(() => {       // розділ сховали — починаємо з чистого аркуша
-    if (card.closest('.screen').hidden) { notes = []; sparks = []; clock = 0; carry = 0; shotAt = -9; next = FIRST; }
+    if (card.closest('.screen').hidden) { notes = []; sparks = []; clock = 0; carry = 0; next = FIRST; }
   }).observe(card.closest('.screen'), { attributes: true, attributeFilter: ['hidden'] });
 })();

@@ -76,7 +76,7 @@ h2 { font-size: 17px; line-height: 1.3; margin: 28px 0 12px; }
 /* шари Креслика лежать один на одному; відсотки transform-origin — від кадру 427×620 */
 .layers { aspect-ratio: 427 / 620; }
 .layers .l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.lean, .breathe, .wave, .wrist, .hover, .recoil { will-change: transform; }
+.lean, .breathe, .wave, .wrist, .hover, .swing { will-change: transform; }
 /* живий Креслик: розслаблено махає без пауз; alternate — рух туди-назад без стрибків;
    кисть запізнюється за рукою на 0,25 с; ступні на місці */
 .layers .lean { transform-origin: 44.5% 95.2%; animation: lean 3.6s ease-in-out infinite alternate; }
@@ -243,8 +243,9 @@ input:focus { outline: 0; border-color: var(--orange); }
 @keyframes peek { from { transform: translate(120%, -30%) rotate(-48deg); } to { transform: rotate(-17deg); } }
 .hover { animation: hover 2.4s ease-in-out .9s infinite alternate; }
 @keyframes hover { to { transform: translate(-3px, -6px); } }
-/* віддачу, купюру в щілині й самі купюри рухає cash.js */
-.recoil { transform-origin: 62.8% 48.4%; }
+/* Креслик помахує пушкою; купюру в щілині й самі купюри рухає cash.js */
+.swing { transform-origin: 62.8% 48.4%; animation: swing 1.3s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
 .cash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (max-width: 340px) { .bonus .peek { right: -92px; } }
 .reflink { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 14px 10px 14px 16px; border-radius: var(--r-button); background: var(--surface); }
@@ -294,7 +295,7 @@ input:focus { outline: 0; border-color: var(--orange); }
 
 @media (prefers-reduced-motion: reduce) {
   .rain svg { animation: none; top: var(--y); }
-  .bonus .peek, .hover { animation: none; }  .btn, .referral, .tabs button, .amounts button { transition: none; }
+  .bonus .peek, .hover, .swing { animation: none; }  .btn, .referral, .tabs button, .amounts button { transition: none; }
 }
 
 /* «Проблема» — червона, коли обрана */
