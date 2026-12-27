@@ -225,14 +225,41 @@
       <h1>Приведи друга</h1>
       <div class="bonus">
         <p><strong>+50&nbsp;грн</strong>тобі на баланс за кожного друга, який замовить креслення</p>
-        <div class="peek" role="img" aria-label="Креслик визирає збоку й махає грошима">
-          <!-- віддзеркалений, щоб рука з грошима була з боку тексту -->
-          <div class="layers flip">
-            <img class="l" src="kreslyk-peek.png" alt="">
-            <div class="l offer">
-              <svg class="l" viewBox="0 0 427 620"><path fill="none" stroke="#1A1A1C" stroke-width="24" stroke-linecap="round" d="M266 299C288 314 322 312 358 290"/></svg>
-              <img class="money" src="money.svg" alt="">
-              <img class="l" src="kreslyk-glove.png" alt="">
+        <!-- купюри, що вилітають з пістолета: --x куди долетить, --up злет, --down падіння, --r оберт -->
+        <div class="cash" aria-hidden="true">
+          <i style="--x:-92px;--up:62px;--down:96px;--r:-320deg;--d:0s"><b><img src="note20.svg" alt=""></b></i>
+          <i style="--x:-150px;--up:38px;--down:110px;--r:250deg;--d:.3s"><b><img src="note50.svg" alt=""></b></i>
+          <i style="--x:-55px;--up:80px;--down:120px;--r:200deg;--d:.6s"><b><img src="note20.svg" alt=""></b></i>
+          <i style="--x:-178px;--up:52px;--down:84px;--r:-230deg;--d:.9s"><b><img src="note50.svg" alt=""></b></i>
+          <i style="--x:-112px;--up:74px;--down:104px;--r:340deg;--d:1.2s"><b><img src="note20.svg" alt=""></b></i>
+          <i style="--x:-72px;--up:44px;--down:115px;--r:-260deg;--d:1.5s"><b><img src="note50.svg" alt=""></b></i>
+          <i style="--x:-165px;--up:68px;--down:100px;--r:290deg;--d:1.8s"><b><img src="note20.svg" alt=""></b></i>
+          <i style="--x:-128px;--up:30px;--down:92px;--r:-210deg;--d:2.1s"><b><img src="note50.svg" alt=""></b></i>
+          <i style="--x:-35px;--up:58px;--down:125px;--r:-300deg;--d:2.4s"><b><img src="note20.svg" alt=""></b></i>
+          <i style="--x:-142px;--up:86px;--down:118px;--r:230deg;--d:2.7s"><b><img src="note50.svg" alt=""></b></i>
+        </div>
+        <div class="peek" role="img" aria-label="Креслик залітає збоку й стріляє грошима з пістолета">
+          <div class="hover">
+            <!-- віддзеркалений, щоб рука з пістолетом була з боку тексту; напис віддзеркалений наперед -->
+            <div class="layers flip">
+              <img class="l" src="kreslyk-peek.png" alt="">
+              <div class="l recoil">
+                <svg class="l" viewBox="0 0 427 620">
+                  <path fill="none" stroke="#1A1A1C" stroke-width="24" stroke-linecap="round" d="M266 299C288 314 322 312 358 290"/>
+                  <g transform="translate(356 248) rotate(-27)" stroke="#1A1A1C" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+                    <rect x="-34" y="-104" width="104" height="30" rx="5" fill="#84C47C"/>
+                    <path d="M-28-94H64" stroke="#23633A" stroke-width="4"/>
+                    <path fill="#B71C17" d="M-22-22H16L6 56Q4 64-6 64L-22 62Q-32 60-30 50Z"/>
+                    <path fill="none" d="M14-10Q46-8 38 14Q31 28 8 24"/>
+                    <rect x="112" y="-72" width="26" height="42" rx="7" fill="#B71C17"/>
+                    <rect x="-70" y="-84" width="190" height="66" rx="22" fill="#E5322B"/>
+                    <path d="M-48-73H94" fill="none" stroke="#FF8A80" stroke-width="6"/>
+                    <text transform="translate(25 -39) scale(-1 1)" fill="#FFFFFF" stroke="none" text-anchor="middle" font-family="Unbounded, Manrope, sans-serif" font-weight="800" font-size="30" textLength="152" lengthAdjust="spacingAndGlyphs">Креслик</text>
+                    <circle id="muzzle" cx="138" cy="-51" r="1" fill="none" stroke="none"/>
+                  </g>
+                </svg>
+                <img class="l" src="kreslyk-glove.png" alt="">
+              </div>
             </div>
           </div>
         </div>
