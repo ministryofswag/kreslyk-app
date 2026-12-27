@@ -238,7 +238,7 @@ input:focus { outline: 0; border-color: var(--orange); }
 /* рука з грошима хитається від плеча, купюри — трохи пізніше за руку */
 .layers .offer { transform-origin: 62.8% 48.4%; animation: offer 1.1s ease-in-out infinite alternate; }
 .flip { transform: scaleX(-1); }
-.money { position: absolute; left: 46.84%; top: 9.68%; width: 74.94%; height: 51.61%; transform-origin: 48% 73%; animation: flutter 1.1s ease-in-out -2s infinite alternate; }
+.money { position: absolute; left: 46.84%; top: 9.68%; width: 74.94%; height: 51.61%; transform-origin: 48.8% 66.3%; animation: flutter 1.1s ease-in-out -2s infinite alternate; }
 @keyframes offer { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
 @keyframes flutter { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 .bonus p {position: relative; z-index: 1; max-width: 50%; font-size: 14px; font-weight: 700; }
