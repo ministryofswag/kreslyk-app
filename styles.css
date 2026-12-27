@@ -239,8 +239,7 @@ input:focus { outline: 0; border-color: var(--orange); }
 /* Креслика можна торкнути: замружиться (alive.js); кнопка лишається поверх нього */
 .hero .btn { position: relative; z-index: 1; }
 .hero .mascot, .bonus .peek { pointer-events: auto; cursor: pointer; }
-.face .gaze { transition: transform .16s ease-out; }
-.face .gaze image, .face .brow image { pointer-events: none; }
+.face .brow image { pointer-events: none; }
 .bonus p { position: relative; z-index: 2; max-width: 50%; font-size: 14px; line-height: 1.4; font-weight: 700; }
 /* м'яка димка кольору фону: купюри за текстом бліднуть, меж не видно */
 .bonus p::before { content: ""; position: absolute; z-index: -1; inset: -22px -30px; background: radial-gradient(closest-side, rgb(244 179 35 / 0.72) 66%, rgb(244 179 35 / 0)); pointer-events: none; }
