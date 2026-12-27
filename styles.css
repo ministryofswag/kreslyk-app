@@ -243,43 +243,10 @@ input:focus { outline: 0; border-color: var(--orange); }
 @keyframes peek { from { transform: translate(120%, -30%) rotate(-48deg); } to { transform: rotate(-17deg); } }
 .hover { animation: hover 2.4s ease-in-out .9s infinite alternate; }
 @keyframes hover { to { transform: translate(-3px, -6px); } }
-/* віддача на кожен постріл: крок такий самий, як між купюрами */
-.recoil { transform-origin: 62.8% 48.4%; animation: recoil .3s ease-out .8s infinite; }
-@keyframes recoil { 0%, 100% { transform: none; } 25% { transform: translate(-2.2%, .8%) rotate(-3.5deg); } }
-/* купюра, що лізе зі щілини перед кожним пострілом */
-.feed { animation: feed .3s linear .8s infinite; }
-@keyframes feed { from { transform: translateX(-22px); } to { transform: translateX(8px); } }
-/* купюри: окремо летять убік (i), злітають і падають (b), крутяться (img). Початок — дуло пістолета */
-.cash { position: absolute; right: 180px; bottom: 120px; pointer-events: none; }
-.cash i, .cash b, .cash img { position: absolute; left: 0; top: 0; animation: 3s var(--d) infinite backwards; animation-delay: calc(.8s + var(--d)); }
-.cash i { animation-name: fly; animation-timing-function: linear; }
-.cash b { animation-name: rise; }
-.cash img { width: 42px; max-width: none; margin: -12px 0 0 -21px; animation-name: tumble; animation-timing-function: linear; }
-@keyframes fly {
-  0% { transform: translateX(0); opacity: 0; }
-  4% { opacity: 1; }
-  12% { transform: translateX(calc(var(--x) * .48)); }
-  30% { transform: translateX(calc(var(--x) * .82)); }
-  48% { transform: translateX(calc(var(--x) * 1.04)); }
-  66% { transform: translateX(calc(var(--x) * .9)); }
-  84% { transform: translateX(calc(var(--x) * 1.08)); opacity: 1; }
-  100% { transform: translateX(var(--x)); opacity: 0; }
-}
-@keyframes rise {
-  0% { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  30% { transform: translateY(calc(var(--up) * -1)); animation-timing-function: cubic-bezier(.45, 0, .75, .7); }
-  100% { transform: translateY(var(--down)); }
-}
-@media (max-width: 340px) { .bonus .peek { right: -92px; } .cash { right: 156px; } }
-@keyframes tumble {
-  0% { transform: scale(.35) rotate(0deg) scaleY(1); }
-  12% { transform: scale(1) rotate(calc(var(--r) * .22)) scaleY(.9); }
-  30% { transform: rotate(calc(var(--r) * .45)) scaleY(.2); }
-  48% { transform: rotate(calc(var(--r) * .6)) scaleY(1); }
-  66% { transform: rotate(calc(var(--r) * .72)) scaleY(-.25); }
-  84% { transform: rotate(calc(var(--r) * .86)) scaleY(-1); }
-  100% { transform: rotate(var(--r)) scaleY(-.3); }
-}
+/* віддачу, купюру в щілині й самі купюри рухає cash.js */
+.recoil { transform-origin: 62.8% 48.4%; }
+.cash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 340px) { .bonus .peek { right: -92px; } }
 .reflink { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 14px 10px 14px 16px; border-radius: var(--r-button); background: var(--surface); }
 .reflink div { flex: 1; min-width: 0; }
 .reflink small { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
@@ -327,8 +294,7 @@ input:focus { outline: 0; border-color: var(--orange); }
 
 @media (prefers-reduced-motion: reduce) {
   .rain svg { animation: none; top: var(--y); }
-  .bonus .peek, .hover, .recoil, .feed { animation: none; }
-  .cash { display: none; }  .btn, .referral, .tabs button, .amounts button { transition: none; }
+  .bonus .peek, .hover { animation: none; }  .btn, .referral, .tabs button, .amounts button { transition: none; }
 }
 
 /* «Проблема» — червона, коли обрана */

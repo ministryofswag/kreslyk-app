@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -225,19 +225,8 @@
       <h1>Приведи друга</h1>
       <div class="bonus">
         <p><strong>+50&nbsp;грн</strong>тобі на баланс за кожного друга, який замовить креслення</p>
-        <!-- купюри, що вилітають з пістолета: --x куди долетить, --up злет, --down падіння, --r оберт -->
-        <div class="cash" aria-hidden="true">
-          <i style="--x:-92px;--up:62px;--down:96px;--r:-320deg;--d:0s"><b><img src="note20.svg" alt=""></b></i>
-          <i style="--x:-150px;--up:38px;--down:110px;--r:250deg;--d:.3s"><b><img src="note50.svg" alt=""></b></i>
-          <i style="--x:-55px;--up:80px;--down:120px;--r:200deg;--d:.6s"><b><img src="note20.svg" alt=""></b></i>
-          <i style="--x:-178px;--up:52px;--down:84px;--r:-230deg;--d:.9s"><b><img src="note50.svg" alt=""></b></i>
-          <i style="--x:-112px;--up:74px;--down:104px;--r:340deg;--d:1.2s"><b><img src="note20.svg" alt=""></b></i>
-          <i style="--x:-72px;--up:44px;--down:115px;--r:-260deg;--d:1.5s"><b><img src="note50.svg" alt=""></b></i>
-          <i style="--x:-165px;--up:68px;--down:100px;--r:290deg;--d:1.8s"><b><img src="note20.svg" alt=""></b></i>
-          <i style="--x:-128px;--up:30px;--down:92px;--r:-210deg;--d:2.1s"><b><img src="note50.svg" alt=""></b></i>
-          <i style="--x:-35px;--up:58px;--down:125px;--r:-300deg;--d:2.4s"><b><img src="note20.svg" alt=""></b></i>
-          <i style="--x:-142px;--up:86px;--down:118px;--r:230deg;--d:2.7s"><b><img src="note50.svg" alt=""></b></i>
-        </div>
+        <!-- купюри й спалах пострілу малює cash.js -->
+        <canvas class="cash" aria-hidden="true"></canvas>
         <div class="peek" role="img" aria-label="Креслик залітає збоку й стріляє грошима з пістолета">
           <div class="hover">
             <!-- віддзеркалений, щоб рука з пістолетом була з боку тексту; напис віддзеркалений наперед -->
@@ -262,6 +251,7 @@
                     <g fill="#8E0F14" stroke="none"><circle cx="-66" cy="-42" r="4.5"/><circle cx="111" cy="-33" r="4.5"/></g>
                     <text transform="translate(22 -43) scale(-1 1) skewX(-13)" fill="#FFFFFF" stroke="none" text-anchor="middle" font-family="Unbounded, Manrope, sans-serif" font-weight="800" font-size="33" textLength="154" lengthAdjust="spacingAndGlyphs">Креслик</text>
                     <circle id="muzzle" cx="152" cy="-55" r="1" fill="none" stroke="none"/>
+                    <circle id="aim" cx="252" cy="-55" r="1" fill="none" stroke="none"/>
                   </g>
                 </svg>
                 <img class="l" src="kreslyk-glove.png" alt="">
@@ -326,5 +316,6 @@
   </nav>
 
   <script src="app.js?v=16"></script>
+  <script src="cash.js?v=1"></script>
 </body>
 </html>
