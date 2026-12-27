@@ -72,7 +72,7 @@ h2 { font-size: 17px; line-height: 1.3; margin: 28px 0 12px; }
 /* банер */
 .hero { position: relative; color: var(--ink); background: var(--yellow); border-radius: var(--r-card); padding: 24px 20px 20px; overflow: hidden; }
 .hero p { margin-top: 12px; max-width: 54%; font-weight: 700; }
-.hero .mascot { position: absolute; right: 6px; bottom: 10px; width: 36%; max-width: 150px; pointer-events: none; }
+.hero .mascot { position: absolute; right: 6px; bottom: 10px; width: 36%; max-width: 150px; }
 /* шари Креслика лежать один на одному; відсотки transform-origin — від кадру 427×620 */
 .layers { aspect-ratio: 427 / 620; }
 .layers .l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -236,12 +236,17 @@ input:focus { outline: 0; border-color: var(--orange); }
 /* друг */
 .bonus { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 196px; margin-top: 14px; padding: 20px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
 .flip { transform: scaleX(-1); }
+/* Креслика можна торкнути: підстрибне (alive.js); кнопка лишається поверх нього */
+.hero .btn { position: relative; z-index: 1; }
+.hero .mascot, .bonus .peek { pointer-events: auto; cursor: pointer; }
+.face .gaze { transition: transform .16s ease-out; }
+.face .brow { transform-box: fill-box; }
 .bonus p { position: relative; z-index: 2; max-width: 50%; font-size: 14px; line-height: 1.4; font-weight: 700; }
 /* м'яка димка кольору фону: купюри за текстом бліднуть, меж не видно */
 .bonus p::before { content: ""; position: absolute; z-index: -1; inset: -22px -30px; background: radial-gradient(closest-side, rgb(244 179 35 / 0.72) 66%, rgb(244 179 35 / 0)); pointer-events: none; }
 .bonus strong { display: block; margin-bottom: 8px; font: 800 28px/1.2 Unbounded, Manrope, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
 /* Креслик залітає з правого краю, далі по колу стріляє грошима */
-.bonus .peek { position: absolute; z-index: 1; right: -68px; bottom: -78px; width: 204px; pointer-events: none; will-change: transform; transform: rotate(-17deg); animation: peek .9s cubic-bezier(.22, 1.25, .36, 1) both; }
+.bonus .peek { position: absolute; z-index: 1; right: -68px; bottom: -78px; width: 204px; will-change: transform; transform: rotate(-17deg); animation: peek .9s cubic-bezier(.22, 1.25, .36, 1) both; }
 @keyframes peek { from { transform: translate(120%, -30%) rotate(-48deg); } to { transform: rotate(-17deg); } }
 .hover { animation: hover 2.4s ease-in-out .9s infinite alternate; }
 @keyframes hover { to { transform: translate(-3px, -6px); } }
