@@ -234,10 +234,10 @@ input:focus { outline: 0; border-color: var(--orange); }
 .people .none { color: var(--muted); }
 
 /* друг */
-.bonus { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 196px; margin-top: 14px; padding: 20px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
+.bonus { position: relative; overflow: hidden; min-height: 318px; margin-top: 14px; padding: 12px; border-radius: var(--r-card); background: #F4B323; color: var(--ink); }
 .flip { transform: scaleX(-1); }
-.bonus p {position: relative; z-index: 2; text-shadow: 0 0 4px #F4B323, 0 0 8px #F4B323; max-width: 50%; font-size: 14px; font-weight: 700; }
-.bonus strong { display: block; margin-bottom: 6px; font: 800 26px/1.2 Unbounded, Manrope, sans-serif; white-space: nowrap; }
+.bonus p {position: relative; z-index: 2; padding: 14px 16px; border-radius: 16px; background: var(--graphite); color: var(--white); font-size: 14px; line-height: 1.4; font-weight: 700; text-align: center; text-wrap: balance; box-shadow: 0 6px 16px rgb(32 33 36 / 0.25); }
+.bonus strong { display: block; margin-bottom: 6px; font: 800 26px/1.2 Unbounded, Manrope, sans-serif; white-space: nowrap; color: var(--yellow); }
 /* Креслик залітає з правого краю, далі по колу стріляє грошима */
 .bonus .peek { position: absolute; z-index: 1; right: -68px; bottom: -78px; width: 204px; pointer-events: none; will-change: transform; transform: rotate(-17deg); animation: peek .9s cubic-bezier(.22, 1.25, .36, 1) both; }
 @keyframes peek { from { transform: translate(120%, -30%) rotate(-48deg); } to { transform: rotate(-17deg); } }
