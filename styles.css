@@ -246,8 +246,11 @@ input:focus { outline: 0; border-color: var(--orange); }
 /* віддача на кожен постріл: крок такий самий, як між купюрами */
 .recoil { transform-origin: 62.8% 48.4%; animation: recoil .3s ease-out .8s infinite; }
 @keyframes recoil { 0%, 100% { transform: none; } 25% { transform: translate(-2.2%, .8%) rotate(-3.5deg); } }
+/* купюра, що лізе зі щілини перед кожним пострілом */
+.feed { animation: feed .3s linear .8s infinite; }
+@keyframes feed { from { transform: translateX(-22px); } to { transform: translateX(8px); } }
 /* купюри: окремо летять убік (i), злітають і падають (b), крутяться (img). Початок — дуло пістолета */
-.cash { position: absolute; right: 169px; bottom: 114px; pointer-events: none; }
+.cash { position: absolute; right: 180px; bottom: 120px; pointer-events: none; }
 .cash i, .cash b, .cash img { position: absolute; left: 0; top: 0; animation: 3s var(--d) infinite backwards; animation-delay: calc(.8s + var(--d)); }
 .cash i { animation-name: fly; animation-timing-function: linear; }
 .cash b { animation-name: rise; }
@@ -267,7 +270,7 @@ input:focus { outline: 0; border-color: var(--orange); }
   30% { transform: translateY(calc(var(--up) * -1)); animation-timing-function: cubic-bezier(.45, 0, .75, .7); }
   100% { transform: translateY(var(--down)); }
 }
-@media (max-width: 340px) { .bonus .peek { right: -92px; } .cash { right: 145px; } }
+@media (max-width: 340px) { .bonus .peek { right: -92px; } .cash { right: 156px; } }
 @keyframes tumble {
   0% { transform: scale(.35) rotate(0deg) scaleY(1); }
   12% { transform: scale(1) rotate(calc(var(--r) * .22)) scaleY(.9); }
@@ -324,7 +327,7 @@ input:focus { outline: 0; border-color: var(--orange); }
 
 @media (prefers-reduced-motion: reduce) {
   .rain svg { animation: none; top: var(--y); }
-  .bonus .peek, .hover, .recoil { animation: none; }
+  .bonus .peek, .hover, .recoil, .feed { animation: none; }
   .cash { display: none; }  .btn, .referral, .tabs button, .amounts button { transition: none; }
 }
 
