@@ -291,7 +291,7 @@ function orderCard(order) {
     card.append(send);
   }
   if (['new', 'waiting_payment', 'rejected'].includes(order.status)) {
-    const pay = el('button', { className: 'btn btn-dark wide', textContent: `Оплатити з балансу ${money(price)}` });
+    const pay = el('button', { className: 'redo', textContent: `Оплатити з балансу · ${money(price)}` });
     pay.addEventListener('click', () => payOrder(order.id, pay));
     card.append(pay);
   }

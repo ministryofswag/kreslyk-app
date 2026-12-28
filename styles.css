@@ -206,8 +206,9 @@ h1 + .demo { margin-top: 8px; }
 textarea { width: 100%; margin-top: 8px; padding: 14px 16px; border: 2px solid transparent; border-radius: var(--r-button); background: var(--surface); color: var(--text); font: 700 16px Manrope, system-ui, sans-serif; resize: vertical; }
 textarea::placeholder { color: var(--muted); font-weight: 500; }
 textarea:focus { outline: 0; border-color: var(--orange); }
-.summary { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 18px 20px; border-radius: var(--r-card); background: var(--inverse); color: var(--white); font-weight: 700; }
-.summary strong { font: 800 20px Unbounded, Manrope, sans-serif; }
+/* ціна — тихим рядком під кнопкою, без плашки */
+.summary { text-align: center; margin-top: 10px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.summary strong { font-weight: 800; }
 
 /* профіль */
 .who { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }

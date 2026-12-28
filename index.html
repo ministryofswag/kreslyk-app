@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -144,11 +144,8 @@
       <input id="variant" type="text" inputmode="numeric" placeholder="Номер варіанту" autocomplete="off" aria-label="Номер варіанту">
       <textarea id="comment" rows="3" maxlength="3000" placeholder="Коментар або умова текстом" aria-label="Коментар"></textarea>
 
-      <div class="summary">
-        <span>До оплати з балансу</span>
-        <strong data-me="price">250&nbsp;грн</strong>
-      </div>
       <button class="btn btn-dark wide" id="order-send">Надіслати</button>
+      <p class="summary">Креслення коштує <strong data-me="price">250&nbsp;грн</strong>, спишемо з балансу</p>
       </div>
 
       <div id="dialog" hidden>
@@ -335,7 +332,7 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
   <script src="cash.js?v=2"></script>
   <script src="alive.js?v=3"></script>
 </body>
