@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -28,12 +28,6 @@
     <symbol id="i-clip"viewBox="0 0 24 24"><path d="M20 11.500l-8.200 8.200a5 5 0 0 1-7.100-7.100l8.600-8.600a3.300 3.300 0 0 1 4.700 4.700l-8.600 8.600a1.700 1.700 0 0 1-2.400-2.400l7.900-7.900"/></symbol>
     <symbol id="i-file"viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H5V4zM14 3v5h5M12 18v-6M9 14.500l3-3 3 3"/></symbol>
     <symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 7h4l1.500-2.500h5L16 7h4v12H4zM12 16a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z"/></symbol>
-    <symbol id="t-poly" viewBox="0 0 24 24"><path d="M12 3L3 18l11 3 7-6zM12 3l2 18M3 18l18-3"/></symbol>
-    <symbol id="t-cut" viewBox="0 0 24 24"><path d="M5 8c0-2 3-3 7-3s7 1 7 3v10c0 2-3 3-7 3s-7-1-7-3zM3 17l18-9"/></symbol>
-    <symbol id="t-line" viewBox="0 0 24 24"><path d="M12 4l8 16H4zM2 13h7M15 13h7"/></symbol>
-    <symbol id="t-cross" viewBox="0 0 24 24"><path d="M9 4h6v16H9zM3 9h6M3 15h6M15 9h6v6h-6"/></symbol>
-    <symbol id="t-net" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z"/></symbol>
-    <symbol id="t-other" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .600-1.500 1.200-1.500 2.400M12 18.500v.01"/></symbol>
     <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16.5L16.5 3 21 7.5 7.5 21zM7 12.5l2 2M10 9.5l2 2M13 6.5l2 2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v3M4 7v11a1 1 0 0 0 1 1h15V8H6a2 2 0 0 1-2-1zM16 13.5h.01"/></symbol>
@@ -125,12 +119,12 @@
 
       <h2>Тема</h2>
       <div class="themes" role="group" aria-label="Тема">
-        <button data-theme aria-pressed="false"><svg><use href="#t-poly"/></svg>Багатогранник</button>
-        <button data-theme aria-pressed="false"><svg><use href="#t-cut"/></svg>Переріз площиною</button>
-        <button data-theme aria-pressed="false"><svg><use href="#t-line"/></svg>Перетин прямої</button>
-        <button data-theme aria-pressed="false"><svg><use href="#t-cross"/></svg>Взаємний перетин</button>
-        <button data-theme aria-pressed="false"><svg><use href="#t-net"/></svg>Розгортка</button>
-        <button data-theme aria-pressed="false"><svg><use href="#t-other"/></svg>Інша або не знаю</button>
+        <button data-theme aria-pressed="false"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="thin" d="M10 42H110M36 8V74M60 8V42M84 34V74"/><path d="M36 36L60 8L84 36Z"/><path d="M60 8L68 36"/><path d="M36 60L60 46L84 60L68 75Z"/><path d="M60 62L36 60M60 62L84 60M60 62L68 75"/><path class="hid" d="M60 62V46"/><circle class="dot" cx="60" cy="8" r="2.4"/><circle class="dot" cx="60" cy="62" r="2.4"/></svg>Багатогранник</button>
+        <button data-theme aria-pressed="false"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="thin" d="M60 4V76M18 58L102 14"/><path d="M38 16V64M82 16V64M38 16A22 7 0 0 0 82 16A22 7 0 0 0 38 16M38 64A22 7 0 0 0 82 64"/><path class="hid" d="M38 64A22 7 0 0 1 82 64"/><path class="fill" d="M38 47.5C38 38 77 17 82 24.5C82 34 43 55 38 47.5Z"/></svg>Переріз площиною</button>
+        <button data-theme aria-pressed="false"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M34 68L60 8L86 68Z"/><path d="M60 8L68 74L34 68M68 74L86 68"/><path class="hid" d="M34 68L86 68"/><path class="cut" d="M10 54L47 40M75 29.5L110 16"/><path class="hid" d="M47 40L75 29.5"/><circle class="dot" cx="47" cy="40" r="2.4"/><circle class="dot" cx="75" cy="29.5" r="2.4"/></svg>Перетин прямої</button>
+        <button data-theme aria-pressed="false"><svg viewBox="0 0 120 80" aria-hidden="true"><path class="thin" d="M60 2V78M8 40H112"/><path d="M42 8H78M42 8V24M78 8V24M42 56V72M78 56V72M42 72H78M42 24H12V56H42M78 24H108V56H78"/><path class="hid" d="M42 24V56M78 24V56"/><path class="cut" d="M42 24Q62 40 42 56M78 24Q58 40 78 56"/><circle class="dot" cx="42" cy="24" r="2.4"/><circle class="dot" cx="42" cy="56" r="2.4"/><circle class="dot" cx="78" cy="24" r="2.4"/><circle class="dot" cx="78" cy="56" r="2.4"/></svg>Взаємний перетин</button>
+        <button data-theme aria-pressed="false"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 30H104V54H8ZM32 30V6H56V30M32 54V74H56V54"/><path class="hid" d="M32 30V54M56 30V54M80 30V54M32 30H56M32 54H56"/><path class="cut" d="M8 44L32 36L56 36L80 46L104 44"/><circle class="dot" cx="32" cy="36" r="2.4"/><circle class="dot" cx="56" cy="36" r="2.4"/><circle class="dot" cx="80" cy="46" r="2.4"/></svg>Розгортка</button>
+        <button data-theme aria-pressed="false"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M26 6H94V74H26Z"/><path class="thin" d="M31 10H90V70H31ZM58 58H90M58 64H90M72 58V70M80 58V70"/><path class="cut" d="M51 27C51 14 70 14 70 26C70 34 60 33 60 43"/><circle class="dot" cx="60" cy="51" r="2.4"/></svg>Інша або не знаю</button>
       </div>
 
       <h2>Завдання</h2>
@@ -151,7 +145,7 @@
       <div id="dialog" hidden>
         <div id="bubbles" aria-live="polite"></div>
         <div class="wait" id="wait" hidden>
-          <svg class="draft" viewBox="0 0 200 260" aria-hidden="true"><path class="thin" pathLength="1" style="--i:0" d="M10 10H190V250H10Z"/><path class="thin" pathLength="1" style="--i:1" d="M110 214H184V244H110ZM110 229H184M150 214V244"/><path class="thin" pathLength="1" style="--i:2" d="M24 122H176"/><path pathLength="1" style="--i:3" d="M62 116L100 30L138 116Z"/><path pathLength="1" style="--i:4" d="M100 30V116"/><path class="cut" pathLength="1" style="--i:5" d="M48 98L156 58"/><path pathLength="1" style="--i:6" d="M62 172L100 140L138 172L100 204Z"/><path pathLength="1" style="--i:7" d="M62 172H138M100 140V204"/><path class="thin" pathLength="1" style="--i:8" d="M62 116V172M100 116V140M138 116V172"/><path class="cut" pathLength="1" style="--i:9" d="M76 172L100 158L124 172L100 188Z"/></svg>
+          <svg class="draft" viewBox="0 0 420 297" aria-hidden="true"></svg>
           <p>Розбираю завдання, це може зайняти кілька хвилин…</p>
         </div>
         <div id="reply" hidden>
@@ -164,9 +158,22 @@
       <!-- після оплати: приємне очікування -->
       <div id="ordered" hidden>
         <div class="atwork">
-          <svg class="draft" viewBox="0 0 200 260" aria-hidden="true"><path class="thin" pathLength="1" style="--i:0" d="M10 10H190V250H10Z"/><path class="thin" pathLength="1" style="--i:1" d="M110 214H184V244H110ZM110 229H184M150 214V244"/><path class="thin" pathLength="1" style="--i:2" d="M24 122H176"/><path pathLength="1" style="--i:3" d="M62 116L100 30L138 116Z"/><path pathLength="1" style="--i:4" d="M100 30V116"/><path class="cut" pathLength="1" style="--i:5" d="M48 98L156 58"/><path pathLength="1" style="--i:6" d="M62 172L100 140L138 172L100 204Z"/><path pathLength="1" style="--i:7" d="M62 172H138M100 140V204"/><path class="thin" pathLength="1" style="--i:8" d="M62 116V172M100 116V140M138 116V172"/><path class="cut" pathLength="1" style="--i:9" d="M76 172L100 158L124 172L100 188Z"/></svg>
+          <svg class="draft" viewBox="0 0 420 297" aria-hidden="true"></svg>
           <div class="draftsman layers" role="img" aria-label="Креслик креслить">
-            <div class="l lean"><div class="l breathe"><img class="l" src="kreslyk-body.webp" alt=""></div></div>
+            <div class="l lean"><div class="l breathe">
+              <img class="l" src="kreslyk-body.webp" alt="">
+            <svg class="l" viewBox="0 0 427 620" fill="none" stroke-linecap="round"><path stroke="#1A1A1C" stroke-width="19" d="M84 301C62 314 34 312 23 290"/></svg>
+            <div class="l wave">
+              <svg class="l" viewBox="0 0 427 620" fill="none" stroke-linecap="round"><path stroke="#1A1A1C" stroke-width="19" d="M23 290C13 275 11 258 13 244"/></svg>
+              <svg class="l wrist" viewBox="0 0 427 620" fill="none" stroke-linecap="round">
+                <path stroke="#1A1A1C" stroke-width="41" d="M14 222L-9 192M14 218L11 181M16 220L35 190M14 228L45 214"/>
+                <circle cx="14" cy="223" r="30" fill="#1A1A1C"/>
+                <path stroke="#FDFBF7" stroke-width="20" d="M14 222L-9 192M14 218L11 181M16 220L35 190M14 228L45 214"/>
+                <circle cx="14" cy="223" r="20" fill="#FDFBF7"/>
+                <path stroke="#1A1A1C" stroke-width="6" d="M2 194l6 13M24 193l-5 13"/>
+              </svg>
+            </div>
+            </div></div>
           </div>
         </div>
         <h2>Креслик уже креслить</h2>
@@ -332,7 +339,7 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script src="cash.js?v=2"></script>
   <script src="alive.js?v=3"></script>
 </body>
