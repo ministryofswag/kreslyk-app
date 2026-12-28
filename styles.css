@@ -166,14 +166,43 @@ h2 { font-size: 17px; line-height: 1.3; margin: 28px 0 12px; }
 h1 + .demo { margin-top: 8px; }
 [data-screen="new"], [data-screen="profile"], [data-screen="friends"] { padding-top: 20px; }
 .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.themes button, .uploads label { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 16px; border: 2px solid transparent; border-radius: 20px; background: var(--surface); font-weight: 800; font-size: 14px; line-height: 1.25; text-align: left; }
+.themes button { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 16px; border: 2px solid transparent; border-radius: 20px; background: var(--surface); font-weight: 800; font-size: 14px; line-height: 1.25; text-align: left; }
 .themes button[aria-pressed="true"] { border-color: var(--orange); background: var(--bg); }
-.themes button[aria-pressed="true"] svg, .uploads svg { color: var(--orange); }
-.uploads { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.uploads label { position: relative; gap: 6px; cursor: pointer; }
-.uploads label.filled { background: var(--marker); }
-.uploads input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
-.uploads small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-weight: 500; font-size: 13px; }
+.themes button[aria-pressed="true"] svg { color: var(--orange); }
+/* одна велика зона для завдання й мініатюри доданого */
+.drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 30px 16px; border: 2px dashed var(--orange); border-radius: var(--r-card); background: var(--surface); text-align: center; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+.drop svg { width: 34px; height: 34px; color: var(--orange); animation: drop-bob 1.8s ease-in-out infinite alternate; }
+.drop b { font-weight: 800; font-size: 16px; }
+.drop small { color: var(--muted); font-weight: 700; font-size: 13px; }
+.drop.filled { padding: 14px 16px; }
+.drop.filled svg { width: 24px; height: 24px; }
+.drop.over, .drop:active { transform: scale(.98); background: var(--bg); }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+@keyframes drop-bob { to { transform: translateY(-5px) rotate(-8deg); } }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; list-style: none; }
+.thumbs:empty { display: none; }
+.thumbs li { position: relative; aspect-ratio: 1; min-width: 0; animation: pop .3s cubic-bezier(.22, 1.4, .36, 1) both; }
+.thumbs img, .thumbs .doc { width: 100%; height: 100%; border-radius: 16px; object-fit: cover; background: var(--surface); }
+.thumbs .doc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; }
+.thumbs .doc b { color: var(--orange); font: 800 15px Unbounded, Manrope, sans-serif; }
+.thumbs .doc small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 11px; }
+.thumbs button { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%; background: var(--inverse); color: var(--white); font-size: 18px; line-height: 1; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+
+/* очікування: креслення саме малює себе лінія за лінією, по колу */
+.draft { display: block; width: 100%; height: auto; border-radius: 10px; background: #FFFFFF; box-shadow: 0 10px 24px rgb(32 33 36 / 0.18); fill: none; stroke: #202124; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.draft path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draft 9s linear calc(var(--i) * .5s) infinite; }
+.draft .thin { stroke-width: 1; stroke: #8A8D93; }
+.draft .cut { stroke: var(--orange); stroke-width: 2.6; }
+@keyframes draft { 0% { stroke-dashoffset: 1; opacity: 1; } 10% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 90%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.wait .draft { width: 130px; margin: 12px auto; }
+#ordered { margin-top: 16px; text-align: center; animation: pop .45s cubic-bezier(.22, 1.3, .36, 1) both; }
+#ordered h2 { margin: 20px 0 8px; font-size: 21px; }
+#ordered p { margin-bottom: 14px; font-weight: 700; color: var(--muted); }
+#ordered p b { color: var(--text); }
+.atwork { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 22px 16px 16px; border-radius: var(--r-card); background: var(--yellow); overflow: hidden; }
+.atwork .draft { width: 52%; max-width: 190px; transform: rotate(-4deg); }
+.atwork .draftsman { position: relative; flex: none; width: 40%; max-width: 150px; margin-left: -6px; }
 textarea { width: 100%; margin-top: 8px; padding: 14px 16px; border: 2px solid transparent; border-radius: var(--r-button); background: var(--surface); color: var(--text); font: 700 16px Manrope, system-ui, sans-serif; resize: vertical; }
 textarea::placeholder { color: var(--muted); font-weight: 500; }
 textarea:focus { outline: 0; border-color: var(--orange); }
@@ -300,6 +329,8 @@ input:focus { outline: 0; border-color: var(--orange); }
 .btn:active, .referral:active, .tabs button:active, .amounts button:active { transform: scale(0.97); }
 
 @media (prefers-reduced-motion: reduce) {
+  .drop svg, .thumbs li, #ordered { animation: none; }
+  .draft path { animation: none; stroke-dashoffset: 0; }
   .rain svg { animation: none; top: var(--y); }
   .bonus .peek, .hover, .swing { animation: none; }  .btn, .referral, .tabs button, .amounts button { transition: none; }
 }

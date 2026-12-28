@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -134,10 +134,13 @@
       </div>
 
       <h2>Завдання</h2>
-      <div class="uploads">
-        <label><input type="file" id="pdf" accept=".pdf,application/pdf"><svg><use href="#i-file"/></svg><b>Методичка</b><small data-default="PDF">PDF</small></label>
-        <label><input type="file" id="photos" accept="image/*" multiple><svg><use href="#i-photo"/></svg><b>Фото чи скрін</b><small data-default="до 10 штук">до 10 штук</small></label>
-      </div>
+      <label class="drop" id="drop">
+        <input type="file" id="task" accept=".pdf,application/pdf,image/*" multiple>
+        <svg><use href="#i-clip"/></svg>
+        <b>Кинь сюди завдання</b>
+        <small>методичка в PDF або до 10 фото чи скрінів</small>
+      </label>
+      <ul class="thumbs" id="thumbs"></ul>
       <input id="variant" type="text" inputmode="numeric" placeholder="Номер варіанту" autocomplete="off" aria-label="Номер варіанту">
       <textarea id="comment" rows="3" maxlength="3000" placeholder="Коментар або умова текстом" aria-label="Коментар"></textarea>
 
@@ -150,12 +153,29 @@
 
       <div id="dialog" hidden>
         <div id="bubbles" aria-live="polite"></div>
-        <p class="wait" id="wait" hidden>Розбираю завдання, це може зайняти кілька хвилин…</p>
+        <div class="wait" id="wait" hidden>
+          <svg class="draft" viewBox="0 0 200 260" aria-hidden="true"><path class="thin" pathLength="1" style="--i:0" d="M10 10H190V250H10Z"/><path class="thin" pathLength="1" style="--i:1" d="M110 214H184V244H110ZM110 229H184M150 214V244"/><path class="thin" pathLength="1" style="--i:2" d="M24 122H176"/><path pathLength="1" style="--i:3" d="M62 116L100 30L138 116Z"/><path pathLength="1" style="--i:4" d="M100 30V116"/><path class="cut" pathLength="1" style="--i:5" d="M48 98L156 58"/><path pathLength="1" style="--i:6" d="M62 172L100 140L138 172L100 204Z"/><path pathLength="1" style="--i:7" d="M62 172H138M100 140V204"/><path class="thin" pathLength="1" style="--i:8" d="M62 116V172M100 116V140M138 116V172"/><path class="cut" pathLength="1" style="--i:9" d="M76 172L100 158L124 172L100 188Z"/></svg>
+          <p>Розбираю завдання, це може зайняти кілька хвилин…</p>
+        </div>
         <div id="reply" hidden>
           <input id="answer" type="text" maxlength="500" placeholder="Твоя відповідь" autocomplete="off" enterkeyhint="send" aria-label="Відповідь">
           <button class="btn btn-dark wide" id="answer-send">Відповісти</button>
         </div>
         <button class="redo" id="restart">Почати заново</button>
+      </div>
+
+      <!-- після оплати: приємне очікування -->
+      <div id="ordered" hidden>
+        <div class="atwork">
+          <svg class="draft" viewBox="0 0 200 260" aria-hidden="true"><path class="thin" pathLength="1" style="--i:0" d="M10 10H190V250H10Z"/><path class="thin" pathLength="1" style="--i:1" d="M110 214H184V244H110ZM110 229H184M150 214V244"/><path class="thin" pathLength="1" style="--i:2" d="M24 122H176"/><path pathLength="1" style="--i:3" d="M62 116L100 30L138 116Z"/><path pathLength="1" style="--i:4" d="M100 30V116"/><path class="cut" pathLength="1" style="--i:5" d="M48 98L156 58"/><path pathLength="1" style="--i:6" d="M62 172L100 140L138 172L100 204Z"/><path pathLength="1" style="--i:7" d="M62 172H138M100 140V204"/><path class="thin" pathLength="1" style="--i:8" d="M62 116V172M100 116V140M138 116V172"/><path class="cut" pathLength="1" style="--i:9" d="M76 172L100 158L124 172L100 188Z"/></svg>
+          <div class="draftsman layers" role="img" aria-label="Креслик креслить">
+            <div class="l lean"><div class="l breathe"><img class="l" src="kreslyk-body.webp" alt=""></div></div>
+          </div>
+        </div>
+        <h2>Креслик уже креслить</h2>
+        <p>Готове креслення надішлемо <b>в бот</b>. Застосунок можна закрити, зазвичай це до 1 години.</p>
+        <button class="btn btn-dark wide" id="to-chat">Чекати в боті</button>
+        <button class="redo" data-go="profile">Мої замовлення</button>
       </div>
     </section>
     <section class="screen" data-screen="balance" hidden>
@@ -315,7 +335,7 @@
     <button data-tab="support"><svg><use href="#i-support"/></svg>Підтримка</button>
   </nav>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
   <script src="cash.js?v=2"></script>
   <script src="alive.js?v=3"></script>
 </body>

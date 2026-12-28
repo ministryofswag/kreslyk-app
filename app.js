@@ -27,6 +27,10 @@ let current = 'home';
 
 function show(id) {
   current = id;
+  if (id !== 'new' && !ordered.hidden) {   // пішли з екрана очікування — наступного разу знову форма
+    ordered.hidden = true;
+    orderForm.hidden = false;
+  }
   screens.forEach(s => { s.hidden = s.dataset.screen !== id; });
   tabs.forEach(t => {
     if (t.dataset.tab === id) t.setAttribute('aria-current', 'page');
@@ -38,7 +42,7 @@ function show(id) {
   if (id === 'new') { loadMe(); refreshOrder(); }
   if (!tg) return;
   if (tg.isVersionAtLeast('6.1')) id === 'home' ? tg.BackButton.hide() : tg.BackButton.show();
-  const main = MAIN[id];
+  const main = id === 'new' && !ordered.hidden ? null : MAIN[id];
   if (main) tg.MainButton.setParams({ text: main.text, color: '#FF6B35', text_color: '#FFFFFF', is_visible: true });
   else tg.MainButton.hide();
 }
@@ -79,13 +83,50 @@ custom.addEventListener('input', () => {
 document.querySelectorAll('[data-theme]').forEach(button =>
   button.addEventListener('click', () => choose('[data-theme]', button)));
 
-document.querySelectorAll('.uploads input').forEach(input => input.addEventListener('change', () => {
-  const label = input.closest('label');
-  const note = label.querySelector('small');
-  const files = input.files;
-  label.classList.toggle('filled', files.length > 0);
-  note.textContent = !files.length ? note.dataset.default : files.length === 1 ? files[0].name : `обрано: ${files.length}`;
-}));
+// одна зона для завдання: або одна методичка PDF, або до 10 фото (так приймає бот)
+const task = document.getElementById('task');
+const drop = document.getElementById('drop');
+let taskFiles = [];
+
+const isPdf = file => /\.pdf$/i.test(file.name);
+
+function showTask() {
+  const thumbs = document.getElementById('thumbs');
+  thumbs.querySelectorAll('img').forEach(img => URL.revokeObjectURL(img.src));
+  thumbs.replaceChildren(...taskFiles.map((file, i) => {
+    const preview = isPdf(file)
+      ? el('span', { className: 'doc' }, el('b', { textContent: 'PDF' }), el('small', { textContent: file.name }))
+      : el('img', { src: URL.createObjectURL(file), alt: file.name });
+    const remove = el('button', { type: 'button', textContent: '×' });
+    remove.setAttribute('aria-label', `Прибрати ${file.name}`);
+    remove.addEventListener('click', () => { taskFiles.splice(i, 1); showTask(); });
+    return el('li', {}, preview, remove);
+  }));
+  drop.classList.toggle('filled', taskFiles.length > 0);
+  drop.querySelector('b').textContent = taskFiles.length ? 'Додати ще' : 'Кинь сюди завдання';
+}
+
+function addTask(added) {
+  const fit = added.filter(f => isPdf(f) || f.type.startsWith('image/'));
+  if (fit.length < added.length) notify('Підходять тільки PDF і фото.');
+  if (!fit.length) return;
+  const pdf = fit.find(isPdf);
+  if (pdf) {
+    if (taskFiles.length || fit.length > 1) notify('Методичка PDF іде одна, без фото. Залишив тільки її.');
+    taskFiles = [pdf];
+  } else {
+    const photos = taskFiles.filter(f => !isPdf(f)).concat(fit);
+    if (photos.length > 10) notify('Не більше 10 фото.');
+    taskFiles = photos.slice(0, 10);
+  }
+  showTask();
+  haptic('tap');
+}
+
+task.addEventListener('change', () => { addTask([...task.files]); task.value = ''; });
+['dragenter', 'dragover'].forEach(type => drop.addEventListener(type, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(type => drop.addEventListener(type, () => drop.classList.remove('over')));
+drop.addEventListener('drop', e => { e.preventDefault(); addTask([...e.dataTransfer.files]); });
 
 // профіль і реферальне посилання: ім'я та id дає Telegram
 const user = tg?.initDataUnsafe?.user;
@@ -319,9 +360,10 @@ async function payOrder(oid, button) {
   if (!await confirmAction(`Списати ${money(price)} з балансу за замовлення №${oid}?`)) return;
   await act(button, async () => {
     if (!ok(await api('/pay', { oid }))) return;
-    notify('Оплачено. Замовлення в роботі.');
     orderDone();
-    show('profile');
+    orderForm.hidden = true;
+    ordered.hidden = false;
+    show('new');
   });
 }
 
@@ -329,10 +371,12 @@ async function payOrder(oid, button) {
 const orderForm = document.getElementById('form');
 const dialog = document.getElementById('dialog');
 let poll;
+const ordered = document.getElementById('ordered');
+document.getElementById('to-chat').addEventListener('click', () => tg?.close());
 
 function submitOrder() {
   if (!dialog.hidden) return;
-  const files = [...document.querySelectorAll('.uploads input')].flatMap(i => [...i.files]);
+  const files = taskFiles;
   const comment = document.getElementById('comment').value.trim();
   if (!files.length && comment.length < 20) return notify('Додай методичку чи фото або докладно опиши умову в коментарі.');
   if (files.reduce((sum, f) => sum + f.size, 0) > 20 * 1024 * 1024) return notify('Файли завеликі: разом до 20 МБ.');
@@ -365,6 +409,7 @@ function bubble(message) {
 
 async function refreshOrder() {
   clearTimeout(poll);
+  if (!ordered.hidden) return;
   let state;
   try {
     state = await api('/order/state');
@@ -387,10 +432,8 @@ function orderDone() {
   clearTimeout(poll);
   dialog.hidden = true;
   orderForm.hidden = false;
-  document.querySelectorAll('.uploads input').forEach(input => {
-    input.value = '';
-    input.dispatchEvent(new Event('change'));
-  });
+  taskFiles = [];
+  showTask();
   document.getElementById('variant').value = document.getElementById('comment').value = '';
 }
 
